@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kanyonyo-cpa.co.ke/sitemap.xml
