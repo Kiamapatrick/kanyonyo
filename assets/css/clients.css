@@ -87,9 +87,83 @@
 /* --------------------------------------------------------------
    Portfolio introduction
    -------------------------------------------------------------- */
-.clients-intro { padding-block: 66px 78px; }
-.clients-intro h2 { max-width: 640px; margin-bottom: 14px; }
-.clients-intro p { max-width: 620px; color: var(--muted); font-size: .94rem; margin: 0; }
+.clients-intro {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: end;
+  gap: clamp(44px, 7vw, 96px);
+  padding-block: 74px 82px;
+  border-bottom: 1px solid var(--line);
+}
+.clients-intro h2 { max-width: 600px; margin-bottom: 14px; }
+.clients-intro-text > p:not(.eyebrow) { max-width: 580px; color: var(--muted); font-size: .94rem; margin: 0; }
+
+.clients-intro-summary {
+  border-top: 2px solid var(--navy);
+  padding-top: 18px;
+}
+.clients-summary-kicker {
+  margin: 0 0 18px;
+  color: var(--gold);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.clients-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.clients-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 20px 22px 18px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+  text-decoration: none;
+}
+.clients-summary-link {
+  transition: background .2s ease;
+}
+.clients-summary-link:hover,
+.clients-summary-link:focus-visible {
+  background: var(--paper);
+}
+.clients-summary-value {
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.3vw, 2.05rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.clients-summary-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--navy);
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.clients-summary-link .clients-summary-label span {
+  color: var(--gold);
+  transition: transform .2s ease;
+}
+.clients-summary-link:hover .clients-summary-label span {
+  transform: translateY(2px);
+}
+.clients-summary-note {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.5;
+}
 
 /* --------------------------------------------------------------
    Organisation listings (Kenyan companies & Regional organisations)
@@ -185,7 +259,11 @@
   .clients-image-caption { right: -1px; bottom: 20px; }
   .clients-hero-note { margin-top: 36px; }
   .client-list { grid-template-columns: 1fr; gap: 24px 0; }
-  .clients-intro { padding-block: 50px 60px; }
+  .clients-intro {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding-block: 54px 62px;
+  }
   .clients-kenyan, .clients-regional { padding-block: 80px; }
   .clients-closing-inner {
     align-items: flex-start; flex-direction: column; gap: 26px;
@@ -199,6 +277,9 @@
   .clients-hero-actions { align-items: flex-start; flex-direction: column; gap: 17px; }
   .clients-hero-visual img { height: 300px; min-height: 0; }
   .clients-image-caption { right: -1px; bottom: 14px; max-width: 245px; padding: 13px 15px; }
+  .clients-summary-item { padding: 16px 14px; }
+  .clients-summary-label { font-size: .78rem; }
+  .clients-summary-note { font-size: .72rem; }
   .client-entry { grid-template-columns: 1fr; gap: 10px; padding: 20px 0; }
   .client-entry h3 { font-size: 1.1rem; }
   .clients-closing-inner > div { max-width: 100%; }
