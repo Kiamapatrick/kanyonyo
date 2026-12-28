@@ -96,6 +96,23 @@
   }, { threshold: 0.35 }).observe(art);
 })();
 
+/* Draw each sector icon when it scrolls into view. */
+(() => {
+  const icons = document.querySelectorAll('.sector-icon');
+  if (!icons.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove('is-waiting');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.6 });
+  icons.forEach((icon) => {
+    icon.classList.add('is-waiting');
+    observer.observe(icon);
+  });
+})();
+
 /* The cover follows the scroll. Without JS or with reduced motion it stays fully shown. */
 (() => {
   const frame = document.querySelector('.work-cover-frame');
