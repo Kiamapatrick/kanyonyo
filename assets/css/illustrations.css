@@ -33,3 +33,14 @@
 
 /* Why work with us: illustration replaces the photo */
 .why-section .why-image img.why-art { height: auto; min-height: 0; aspect-ratio: 600 / 520; object-fit: contain; background: #F4F5F7; }
+
+/* About hero */
+.about-hero { background: #fff; }
+@media (min-width: 821px) {
+  .about-hero .about-hero-inner { min-height: 0; gap: clamp(32px, 4vw, 72px); padding-block: 32px 40px; }
+  .about-hero .about-hero-copy h1 { margin-bottom: 18px; font-size: clamp(2.4rem, min(4.2vw, 8.5vh), 3.5rem); line-height: 1.14; }
+  .about-hero .eyebrow { margin-bottom: 14px; }
+  .about-hero .about-hero-intro { margin-bottom: 22px; font-size: 1.02rem; line-height: 1.7; }
+  .about-hero .about-hero-note { margin-top: 28px; }
+  .about-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
+}

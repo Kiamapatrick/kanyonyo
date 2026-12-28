@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="600" height="520" aria-hidden="true">
+<style>
+  .l{fill:none;stroke:#061E5D;stroke-opacity:.55;stroke-width:1;stroke-dasharray:1 1;animation:draw 1.1s cubic-bezier(.65,0,.35,1) backwards}
+  .ring{stroke-opacity:.14;animation-duration:2.4s}
+  .faint{stroke-opacity:.16}
+  .flute{stroke:#fff;stroke-opacity:.3}
+  .g{stroke:#FFB41C;stroke-opacity:1;stroke-width:1.5}
+  .up{animation:up .9s cubic-bezier(.16,1,.3,1) backwards}
+  .down{animation:down 1s cubic-bezier(.16,1,.3,1) backwards}
+  .col{transform-box:fill-box;transform-origin:bottom;animation:grow 1.1s cubic-bezier(.65,0,.35,1) backwards}
+  @keyframes draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
+  @keyframes up{from{opacity:0;transform:translateY(22px)}}
+  @keyframes down{from{opacity:0;transform:translateY(-30px)}}
+  @keyframes grow{from{opacity:0;transform:scaleY(0)}1%{opacity:1}}
+  .l,.up,.down,.col{animation:none!important}
+</style>
+  <path class="l ring" style="animation-delay:0.2s" pathLength="1" d="M300 25a235 235 0 1 1-.1 0"/>
+  <path class="l" style="animation-delay:0.1s" pathLength="1" d="M36 452H564"/>
+  <path class="l faint" style="animation-delay:0.5s" pathLength="1" d="M180 60V452"/>
+  <path class="l faint" style="animation-delay:0.6s" pathLength="1" d="M300 40V452"/>
+  <path class="l faint" style="animation-delay:0.7s" pathLength="1" d="M420 60V452"/>
+  <path class="up" style="animation-delay:0.4s" d="M76 424H524V452H76Z" fill="#061E5D"/>
+  <path class="up" style="animation-delay:0.6s" d="M108 400H492V424H108Z" fill="#fff" stroke="#061E5D"/>
+  <path class="col" style="animation-delay:0.9s" d="M150 212H210V400H150Z" fill="#061E5D"/>
+  <path class="l flute" style="animation-delay:1.8s" pathLength="1" d="M170 226V386"/>
+  <path class="l flute" style="animation-delay:1.85s" pathLength="1" d="M190 226V386"/>
+  <path class="up" style="animation-delay:1.5s" d="M140 198H220V212H140Z" fill="#fff" stroke="#061E5D"/>
+  <path class="col" style="animation-delay:1.08s" d="M270 212H330V400H270Z" fill="#061E5D"/>
+  <path class="l flute" style="animation-delay:1.98s" pathLength="1" d="M290 226V386"/>
+  <path class="l flute" style="animation-delay:2.0300000000000002s" pathLength="1" d="M310 226V386"/>
+  <path class="up" style="animation-delay:1.6800000000000002s" d="M260 198H340V212H260Z" fill="#fff" stroke="#061E5D"/>
+  <path class="col" style="animation-delay:1.26s" d="M390 212H450V400H390Z" fill="#061E5D"/>
+  <path class="l flute" style="animation-delay:2.16s" pathLength="1" d="M410 226V386"/>
+  <path class="l flute" style="animation-delay:2.21s" pathLength="1" d="M430 226V386"/>
+  <path class="up" style="animation-delay:1.8599999999999999s" d="M380 198H460V212H380Z" fill="#fff" stroke="#061E5D"/>
+  <path class="down" style="animation-delay:2.0s" d="M108 170H492V198H108Z" fill="#061E5D"/>
+  <path class="down" style="animation-delay:2.35s" d="M150 138H466L450 158H134Z" fill="#FFB41C"/>
+  <path class="l" style="animation-delay:2.5s" pathLength="1" d="M206 126L300 62L394 126"/>
+  <path class="l" style="animation-delay:2.8s" pathLength="1" d="M54 170V452M46 170H62M46 452H62"/>
+  <path class="l g" style="animation-delay:3.0s" pathLength="1" d="M466.2 83.8a235 235 0 0 1 56.5 91.9"/>
+</svg>
