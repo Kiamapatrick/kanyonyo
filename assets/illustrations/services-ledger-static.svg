@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="600" height="520" aria-hidden="true">
+<style>
+  .l{fill:none;stroke:#061E5D;stroke-opacity:.55;stroke-width:1;stroke-dasharray:1 1;animation:draw .9s cubic-bezier(.65,0,.35,1) backwards}
+  .ring{stroke-opacity:.14;animation-duration:2.4s}
+  .t{stroke-width:6;stroke-opacity:.8}
+  .short{stroke-opacity:.45}
+  .r{stroke-opacity:.18}
+  .g{stroke:#FFB41C;stroke-opacity:1;stroke-width:3}
+  .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}
+  .open{transform-box:fill-box;animation:open 1s cubic-bezier(.65,0,.35,1) backwards}
+  .left{transform-origin:right center}
+  .right{transform-origin:left center}
+  .tab{animation:tab .9s cubic-bezier(.16,1,.3,1) backwards}
+  @keyframes draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+  @keyframes open{from{opacity:0;transform:scaleX(0)}1%{opacity:1}}
+  @keyframes tab{from{opacity:0;transform:translateX(-40px)}}
+  .l,.rise,.open,.tab{animation:none!important}
+</style>
+  <path class="l ring" style="animation-delay:0.2s" pathLength="1" d="M300 25a235 235 0 1 1-.1 0"/>
+  <path class="tab" style="animation-delay:1.3s" fill="#FFB41C" d="M520 130H566L554 184H520Z"/>
+  <path class="tab" style="animation-delay:1.5s" fill="#061E5D" d="M520 200H566L554 254H520Z"/>
+  <path class="tab" style="animation-delay:1.7s" fill="#061E5D" d="M520 270H566L554 324H520Z"/>
+  <path class="tab" style="animation-delay:1.9s" fill="#061E5D" d="M520 340H566L554 394H520Z"/>
+  <path class="rise" style="animation-delay:.2s" fill="#061E5D" d="M52 98H540V438H318L300 452L282 438H52Z"/>
+  <path class="open left" style="animation-delay:.6s" fill="#fff" d="M68 112H300V424H68Z"/>
+  <path class="open right" style="animation-delay:.6s" fill="#fff" d="M300 112H524V424H300Z"/>
+  <path class="l" style="animation-delay:1.2s" pathLength="1" d="M300 112V424"/>
+  <path class="rise" style="animation-delay:1.5s" fill="#061E5D" d="M94 142H190L178 158H94Z"/>
+  <path class="l t" style="animation-delay:1.6s" pathLength="1" d="M94 196h150"/>
+  <path class="l r" style="animation-delay:1.65s" pathLength="1" d="M94 211H276"/>
+  <path class="l t" style="animation-delay:1.7200000000000002s" pathLength="1" d="M94 230h112"/>
+  <path class="l r" style="animation-delay:1.77s" pathLength="1" d="M94 245H276"/>
+  <path class="l t" style="animation-delay:1.84s" pathLength="1" d="M94 264h166"/>
+  <path class="l r" style="animation-delay:1.89s" pathLength="1" d="M94 279H276"/>
+  <path class="l t" style="animation-delay:1.96s" pathLength="1" d="M94 298h128"/>
+  <path class="l r" style="animation-delay:2.01s" pathLength="1" d="M94 313H276"/>
+  <path class="l t" style="animation-delay:2.08s" pathLength="1" d="M94 332h96"/>
+  <path class="l r" style="animation-delay:2.13s" pathLength="1" d="M94 347H276"/>
+  <path class="l t" style="animation-delay:2.2s" pathLength="1" d="M94 366h144"/>
+  <path class="l r" style="animation-delay:2.25s" pathLength="1" d="M94 381H276"/>
+  <path class="l" style="animation-delay:1.7s" pathLength="1" d="M324 164H500"/>
+  <path class="l r" style="animation-delay:1.9s" pathLength="1" d="M400 146V390"/>
+  <path class="l r" style="animation-delay:2.0s" pathLength="1" d="M452 146V390"/>
+  <path class="l t" style="animation-delay:1.9s" pathLength="1" d="M324 196h58"/>
+  <path class="l t short" style="animation-delay:2.0s" pathLength="1" d="M414 196h26"/>
+  <path class="l t short" style="animation-delay:2.05s" pathLength="1" d="M466 196h34"/>
+  <path class="l r" style="animation-delay:1.95s" pathLength="1" d="M324 211H500"/>
+  <path class="l t" style="animation-delay:2.02s" pathLength="1" d="M324 230h44"/>
+  <path class="l t short" style="animation-delay:2.12s" pathLength="1" d="M414 230h26"/>
+  <path class="l t short" style="animation-delay:2.17s" pathLength="1" d="M466 230h34"/>
+  <path class="l r" style="animation-delay:2.07s" pathLength="1" d="M324 245H500"/>
+  <path class="l t" style="animation-delay:2.1399999999999997s" pathLength="1" d="M324 264h66"/>
+  <path class="l t short" style="animation-delay:2.24s" pathLength="1" d="M414 264h26"/>
+  <path class="l t short" style="animation-delay:2.29s" pathLength="1" d="M466 264h34"/>
+  <path class="l r" style="animation-delay:2.19s" pathLength="1" d="M324 279H500"/>
+  <path class="l t" style="animation-delay:2.26s" pathLength="1" d="M324 298h50"/>
+  <path class="l t short" style="animation-delay:2.36s" pathLength="1" d="M414 298h26"/>
+  <path class="l t short" style="animation-delay:2.4099999999999997s" pathLength="1" d="M466 298h34"/>
+  <path class="l r" style="animation-delay:2.31s" pathLength="1" d="M324 313H500"/>
+  <path class="l t" style="animation-delay:2.38s" pathLength="1" d="M324 332h38"/>
+  <path class="l t short" style="animation-delay:2.48s" pathLength="1" d="M414 332h26"/>
+  <path class="l t short" style="animation-delay:2.53s" pathLength="1" d="M466 332h34"/>
+  <path class="l r" style="animation-delay:2.4299999999999997s" pathLength="1" d="M324 347H500"/>
+  <path class="l" style="animation-delay:2.6s" pathLength="1" d="M324 366H500"/>
+  <path class="l g" style="animation-delay:2.8s" pathLength="1" d="M452 384H500"/>
+  <path class="l g" style="animation-delay:2.9s" pathLength="1" d="M452 392H500"/>
+  <path class="l g" style="animation-delay:3.0s" pathLength="1" d="M466.2 83.8a235 235 0 0 1 56.5 91.9"/>
+</svg>

@@ -50,3 +50,14 @@
 .work-cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 24px; background: #061E5D; transform: translateY(calc((1 - var(--cover, 1)) * 101%)); }
 .work-cover p { margin: 0; color: #fff; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.2; text-align: center; }
 .work-cover-mark { width: 72px; height: 14px; background: #FFB41C; clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); }
+
+/* Services hero */
+.services-hero { background: #fff; }
+@media (min-width: 821px) {
+  .services-hero .services-hero-inner { min-height: 0; gap: clamp(32px, 4vw, 72px); padding-block: 32px 40px; }
+  .services-hero .services-hero-copy h1 { margin-bottom: 18px; font-size: clamp(2.2rem, min(3.8vw, 7.4vh), 3.25rem); line-height: 1.16; }
+  .services-hero .eyebrow { margin-bottom: 14px; }
+  .services-hero .services-hero-intro { margin-bottom: 22px; font-size: 1.02rem; line-height: 1.7; }
+  .services-hero .services-hero-note { margin-top: 28px; }
+  .services-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
+}
