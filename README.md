@@ -35,5 +35,5 @@ Navigation and the footer are repeated in each HTML file, so edit all of them to
 
 ## Remaining notes
 
-- Replace or self-host the external Unsplash photos in `index.html`, `about.html` and `industries.html` when firm photography is ready.
+- All site photos are stored locally in `assets/img/` (swap in firm photography whenever available).
 - Submit `https://kanyonyo-cpa.co.ke/sitemap.xml` in Google Search Console after deployment.
