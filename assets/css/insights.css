@@ -1,0 +1,207 @@
+/* insights.css — Blogs & Insights belt (Kanyonyo colours/fonts) */
+/* Card structure, shadows and motion adapted from APSIS css/style-v2.css;
+   colours and type swapped to Kanyonyo's palette (home.css). */
+
+.insights-section {
+    padding-block: 48px 64px;
+    background: var(--paper);
+}
+
+.insights-head {
+    margin-bottom: 32px;
+}
+
+.insights-head .eyebrow {
+    margin-bottom: 10px;
+}
+
+.insights-head h2 {
+    max-width: 620px;
+    margin: 0 0 10px;
+}
+
+.insights-intro {
+    margin: 0;
+    max-width: 620px;
+    color: var(--muted);
+    font-size: .94rem;
+}
+
+.belt-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 1rem 0 3rem;
+    margin-bottom: -1.25rem;
+    cursor: grab;
+    scroll-behavior: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black clamp(16px, 4vw, 48px), black calc(100% - clamp(16px, 4vw, 48px)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black clamp(16px, 4vw, 48px), black calc(100% - clamp(16px, 4vw, 48px)), transparent 100%);
+}
+
+.belt-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.belt-wrapper.is-dragging {
+    cursor: grabbing;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.belt-track {
+    display: flex;
+    align-items: stretch;
+    gap: 1.25rem;
+    width: max-content;
+}
+
+/* Card base */
+.belt-card {
+    flex: 0 0 300px;
+    width: 300px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 6px rgba(16, 43, 78, 0.10),
+        0 22px 40px -14px rgba(16, 43, 78, 0.40);
+    display: flex;
+    flex-direction: column;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+/* Blog / Insights card */
+.belt-card--blog {
+    padding: 0.75rem;
+    height: auto;
+    align-self: stretch;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgba(16, 43, 78, 0.10),
+        0 22px 40px -14px rgba(16, 43, 78, 0.40);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.belt-card--blog:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 10px rgba(16, 43, 78, 0.14),
+        0 30px 50px -16px rgba(16, 43, 78, 0.55);
+}
+
+.belt-card__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--paper);
+}
+
+.belt-card__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.belt-card--blog:hover .belt-card__img {
+    transform: scale(1.04);
+}
+
+.belt-card__body {
+    padding: 0.85rem 0.35rem 0.35rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.belt-card__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+.belt-card__cat {
+    color: var(--gold);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.belt-card__dot {
+    color: var(--line);
+}
+
+.belt-card--blog .belt-card__title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0;
+    color: var(--navy);
+    min-height: 4.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.belt-card--blog .belt-card__title a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: color .2s ease, text-decoration-color .2s ease;
+}
+
+.belt-card--blog .belt-card__title a:hover {
+    color: var(--gold);
+    text-decoration-color: var(--gold);
+}
+
+.insights-foot {
+    margin-top: 28px;
+}
+
+@media (max-width: 576px) {
+    .belt-card,
+    .belt-card--blog {
+        flex: 0 0 78vw;
+        width: 78vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .belt-wrapper {
+        scrollbar-width: thin;
+        padding-inline: 1rem;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .belt-card {
+        flex-shrink: 0;
+    }
+
+    .belt-card--blog,
+    .belt-card__img {
+        transition: none !important;
+    }
+
+    .belt-card--blog {
+        transform: none !important;
+    }
+}
