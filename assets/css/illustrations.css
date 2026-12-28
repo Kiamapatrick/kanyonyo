@@ -30,3 +30,6 @@
 @media (max-width: 820px) {
   .hero-brand .hero-brand-logo { animation-name: kn-fade; }
 }
+
+/* Why work with us: illustration replaces the photo */
+.why-section .why-image img.why-art { height: auto; min-height: 0; aspect-ratio: 600 / 520; object-fit: contain; background: #F4F5F7; }

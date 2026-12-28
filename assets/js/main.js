@@ -83,3 +83,15 @@
     });
   }
 })();
+
+/* Start the "why" illustration when it scrolls into view. Without JS or with reduced motion the still version stays. */
+(() => {
+  const art = document.querySelector('img[data-animate]');
+  if (!art || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  art.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  new IntersectionObserver((entries, observer) => {
+    if (!entries[0].isIntersecting) return;
+    art.src = art.dataset.animate;
+    observer.disconnect();
+  }, { threshold: 0.35 }).observe(art);
+})();

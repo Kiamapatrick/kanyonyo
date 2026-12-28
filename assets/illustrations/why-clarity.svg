@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="600" height="520">
+<style>
+  .s{transform-box:fill-box;transform-origin:center;animation:gather 1.2s cubic-bezier(.16,1,.3,1) backwards}
+  .l{fill:none;stroke:#061E5D;stroke-width:1;stroke-dasharray:1 1;animation:draw .7s cubic-bezier(.65,0,.35,1) backwards}
+  .t{stroke-width:6;stroke-opacity:.8}
+  .r{stroke-opacity:.18}
+  .g{stroke:#FFB41C;stroke-width:3}
+  .f{animation:fade .6s ease backwards}
+  @keyframes gather{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}25%{opacity:1}}
+  @keyframes draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
+  @keyframes fade{from{opacity:0}}
+</style>
+  <rect width="600" height="520" fill="#F4F5F7"/>
+<g transform="translate(24 22)">  <g class="s" style="--x:-120px;--y:-30px;--r:-14deg;animation-delay:0.1s"><rect class="a" x="140" y="70" width="300" height="370" fill="#fff" stroke="#061E5D" stroke-opacity=".35"/></g></g>
+<g transform="translate(12 11)">  <g class="s" style="--x:130px;--y:10px;--r:11deg;animation-delay:0.25s"><rect class="b" x="140" y="70" width="300" height="370" fill="#fff" stroke="#061E5D" stroke-opacity=".35"/></g></g>
+  <g class="s" style="--x:-60px;--y:70px;--r:-7deg;animation-delay:0.4s"><rect class="c" x="140" y="70" width="300" height="370" fill="#fff" stroke="#061E5D" stroke-opacity=".35"/></g>
+  <path class="f" style="animation-delay:1.4s" fill="#061E5D" d="M170 104h112l-13 16H170Z"/>
+  <path class="l" style="animation-delay:1.5s" pathLength="1" d="M170 150H410"/>
+  <path class="l t" style="animation-delay:1.7s" pathLength="1" d="M170 196h120"/>
+  <path class="l t" style="animation-delay:1.8s" pathLength="1" d="M356 196h54"/>
+  <path class="l r" style="animation-delay:1.75s" pathLength="1" d="M170 212H410"/>
+  <path class="l t" style="animation-delay:1.8499999999999999s" pathLength="1" d="M170 232h96"/>
+  <path class="l t" style="animation-delay:1.95s" pathLength="1" d="M356 232h54"/>
+  <path class="l r" style="animation-delay:1.9s" pathLength="1" d="M170 248H410"/>
+  <path class="l t" style="animation-delay:2.0s" pathLength="1" d="M170 268h134"/>
+  <path class="l t" style="animation-delay:2.1s" pathLength="1" d="M356 268h54"/>
+  <path class="l r" style="animation-delay:2.05s" pathLength="1" d="M170 284H410"/>
+  <path class="l t" style="animation-delay:2.15s" pathLength="1" d="M170 304h108"/>
+  <path class="l t" style="animation-delay:2.25s" pathLength="1" d="M356 304h54"/>
+  <path class="l r" style="animation-delay:2.2s" pathLength="1" d="M170 320H410"/>
+  <path class="l t" style="animation-delay:2.3s" pathLength="1" d="M170 340h88"/>
+  <path class="l t" style="animation-delay:2.4s" pathLength="1" d="M356 340h54"/>
+  <path class="l r" style="animation-delay:2.35s" pathLength="1" d="M170 356H410"/>
+  <path class="l r" style="animation-delay:2.2s" pathLength="1" d="M356 141V366"/>
+  <path class="l" style="animation-delay:2.6s" pathLength="1" d="M170 392H410"/>
+  <path class="l g" style="animation-delay:2.8s" pathLength="1" d="M356 408h54"/>
+  <path class="l g" style="animation-delay:2.9s" pathLength="1" d="M356 415h54"/>
+  <g class="s" style="--x:0px;--y:16px;--r:0deg;animation-delay:3.1s"><circle cx="462" cy="436" r="46" fill="#061E5D"/></g>
+  <path class="l g" style="animation-delay:3.55s;stroke-width:6" pathLength="1" d="M442 437l14 14 27-29"/>
+</svg>
