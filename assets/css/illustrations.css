@@ -1,0 +1,28 @@
+/* illustrations.css: shared layout and motion for Kanyonyo artwork */
+.hero-brand { width: 100%; max-width: 600px; margin: 0 auto; background: #fff; }
+.hero-brand-stage { position: relative; aspect-ratio: 600 / 520; background: #fff; animation: kn-fade .6s ease backwards; }
+.hero-brand .hero-brand-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Logo box matches x=100, y=180, w=400 in the SVG viewBox. Height stays auto so it cannot distort. */
+.hero-brand .hero-brand-logo { position: absolute; top: 34.615%; left: 16.667%; width: 66.667%; height: auto; animation: kn-reveal 1s cubic-bezier(.45,0,.2,1) .35s backwards; }
+.hero-brand figcaption { display: flex; flex-direction: column; gap: 4px; margin: 0 24px; padding: 16px 0 20px; border-top: 1px solid #D9DEE7; color: #061E5D; font-family: var(--serif, "Libre Baskerville", Georgia, serif); font-size: .94rem; line-height: 1.55; }
+
+@keyframes kn-fade { from { opacity: 0; } }
+@keyframes kn-reveal { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-brand-stage, .hero-brand .hero-brand-logo { animation: none; }
+}
+
+/* Hero fit, v2 */
+.home-hero { background: #fff; }
+.home-hero .hero-brand-stage, .home-hero .hero-brand { background: #fff; }
+
+@media (min-width: 821px) {
+  .home-hero .hero-inner { min-height: 0; align-items: center; gap: clamp(32px, 4vw, 72px); padding-block: 32px 40px; }
+  .home-hero h1 { margin-bottom: 18px; font-size: clamp(2.4rem, min(4.2vw, 8.5vh), 3.5rem); line-height: 1.14; }
+  .home-hero .eyebrow { margin-bottom: 14px; }
+  .home-hero .hero-intro { margin-bottom: 22px; font-size: 1.02rem; line-height: 1.7; }
+  .home-hero .hero-footnote { margin-top: 28px; }
+  /* Shrinks the artwork on short screens so it stays inside the first view. */
+  .home-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
+}
