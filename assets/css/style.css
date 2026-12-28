@@ -447,7 +447,6 @@ footer .w {
     top: 0;
     border-bottom: 1px solid var(--b);
     background: #fff;
-    backdrop-filter: blur(12px)
 }
 
 .nav-shell {
@@ -515,6 +514,7 @@ footer .w {
     background: transparent;
     font: 600 0.82rem "Source Sans 3", system-ui, sans-serif;
     text-decoration: none;
+    border-radius: 999px;
     transition: background-color .2s ease, color .2s ease
 }
 
@@ -610,7 +610,7 @@ footer .w {
     overflow-y: auto
 }
 
-.header.menu-open .nav-overlay {
+.site-header.menu-open .nav-overlay {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -691,18 +691,18 @@ html.menu-open { overflow: hidden }
 
 .overlay-blogs-link[aria-current="page"] { background: var(--nav-gold); color: var(--nav-navy) }
 
-.header.menu-open .overlay-menu li {
+.site-header.menu-open .overlay-menu li {
     opacity: 0;
     transform: translateY(10px);
     animation: overlayItem .35s ease forwards
 }
-.header.menu-open .overlay-menu li:nth-child(1) { animation-delay: .07s }
-.header.menu-open .overlay-menu li:nth-child(2) { animation-delay: .14s }
-.header.menu-open .overlay-menu li:nth-child(3) { animation-delay: .21s }
-.header.menu-open .overlay-menu li:nth-child(4) { animation-delay: .28s }
-.header.menu-open .overlay-menu li:nth-child(5) { animation-delay: .35s }
-.header.menu-open .overlay-menu li:nth-child(6) { animation-delay: .42s }
-.header.menu-open .overlay-blogs {
+.site-header.menu-open .overlay-menu li:nth-child(1) { animation-delay: .07s }
+.site-header.menu-open .overlay-menu li:nth-child(2) { animation-delay: .14s }
+.site-header.menu-open .overlay-menu li:nth-child(3) { animation-delay: .21s }
+.site-header.menu-open .overlay-menu li:nth-child(4) { animation-delay: .28s }
+.site-header.menu-open .overlay-menu li:nth-child(5) { animation-delay: .35s }
+.site-header.menu-open .overlay-menu li:nth-child(6) { animation-delay: .42s }
+.site-header.menu-open .overlay-blogs {
     opacity: 0;
     transform: translateY(10px);
     animation: overlayItem .35s ease forwards;
