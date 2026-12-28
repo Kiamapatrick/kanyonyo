@@ -1,0 +1,84 @@
+(() => {
+  const header = document.querySelector('.site-header');
+  const nav = header || document.querySelector('nav');
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('primary-menu') || nav?.querySelector('.menu');
+
+  if (nav && burger && menu) {
+    const closeMenu = () => {
+      if (header) header.classList.remove('menu-open');
+      else nav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    };
+
+    burger.addEventListener('click', () => {
+      const isOpen = burger.getAttribute('aria-expanded') === 'true';
+      if (header) header.classList.toggle('menu-open', !isOpen);
+      else nav.classList.toggle('open', !isOpen);
+      burger.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!nav.contains(event.target)) closeMenu();
+    });
+  }
+
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.AOS && !reduceMotion) {
+    window.AOS.init({
+      duration: 720,
+      easing: 'ease-out-cubic',
+      offset: 75,
+      once: true,
+      mirror: false,
+      anchorPlacement: 'top-bottom'
+    });
+  } else {
+    // Keep all content visible when AOS is unavailable or motion is reduced.
+    document.querySelectorAll('[data-aos]').forEach((element) => {
+      element.removeAttribute('data-aos');
+      element.removeAttribute('data-aos-delay');
+      element.removeAttribute('data-aos-duration');
+    });
+  }
+
+  // Keep the shared contact-form handler available for pages that include #f.
+  const form = document.getElementById('f');
+  if (form) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = document.getElementById('status');
+      const button = form.querySelector('button[type="submit"], button:not([type])');
+      if (!status || !button) return;
+
+      button.disabled = true;
+      status.textContent = 'Sending your message…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form)
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error('Message submission failed');
+        form.reset();
+        status.textContent = 'Your message has been sent.';
+      } catch (error) {
+        status.textContent = 'Your message was not sent. Please email or call us using the details on this page.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+})();
