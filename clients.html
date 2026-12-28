@@ -1,36 +1,252 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Our Clients | Kanyonyo &amp; Associates CPA</title>
-<meta name="description" content="Organisations in Kenya and the region.">
-<link rel="canonical" href="https://kanyonyo-cpa.co.ke/clients.html">
-<link rel="icon" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<nav aria-label="Main">
-<div class="w"><a href="index.html"><img src="assets/logo.png" alt="Kanyonyo & Associates CPA"></a><button id="burger" class="btn alt" aria-expanded="false">Menu</button>
-<div class="menu"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="industries.html">Industries</a><a href="clients.html" aria-current="page">Our Clients</a></div>
-<a class="btn cbtn" href="contact.html">Contact Us</a></div>
-</nav>
-<main>
-<header class="ph">
-<div class="w"><h1>Organisations in Kenya and the region</h1></div>
-</header>
-<div class="w sec"><h2>Kenyan companies</h2><table><thead><tr><th>Client</th><th>What they do</th></tr></thead><tbody><tr><td>Pumping Hydraulics Ltd</td><td>Hydraulic machinery and components</td></tr><tr><td>Apollo Ventures Ltd</td><td>Hotels in Nairobi and Nanyuki</td></tr><tr><td>Wananchi Housing & Estate Ltd</td><td>Real estate and housing</td></tr><tr><td>Transmarigold Hospital</td><td>Healthcare</td></tr><tr><td>Super Aluminium Ltd</td><td>Aluminium, glass and steel fabrication</td></tr><tr><td>Shania Farms Ltd</td><td>Farm produce supply</td></tr></tbody></table><h2>Regional organisations</h2><table><thead><tr><th>Client</th><th>Focus</th></tr></thead><tbody><tr><td>ALDEF (Kenya)</td><td>Education, climate response, food security</td></tr><tr><td>RMSLS (Somalia)</td><td>Logistics, freight and air charter</td></tr><tr><td>Somalia Women Solidarity Organization (SWSO)</td><td>Peace building and women’s economic empowerment</td></tr><tr><td>Daryeel Bulsho Guud (DBG)</td><td>Health, education, water and climate resilience</td></tr><tr><td>ADRO</td><td>Livelihoods, education, health and shelter</td></tr><tr><td>Somalia Peace Line (SPL)</td><td>Peace, human rights and governance</td></tr><tr><td>Mandhere Relief and Development Organization (MARDO)</td><td>Emergency relief and resilience</td></tr><tr><td>Somalia Women Development Centre (SWDC)</td><td>Legal aid, education and protection</td></tr></tbody></table></div>
-<div class="navy">
-<div class="w cta"><h2>Have a tax or accounting question? Get in touch.</h2><a class="btn" href="contact.html">Talk to us</a></div>
-</div>
-</main>
-<footer>
-<div class="w">
-<div><h3>Kanyonyo &amp; Associates CPA</h3><p>Njoki House, Waiyaki Way, Kikuyu Town<br>Monday to Friday, 8:00 AM to 5:00 PM</p></div>
-<div><h3>Pages</h3><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="industries.html">Industries</a><a href="clients.html">Our Clients</a><a href="contact.html">Contact Us</a></div>
-<div><h3>Contact</h3><a href="tel:+254722670127">+254 722 670 127</a><a href="mailto:info@apsis.co.ke">info@apsis.co.ke</a></div>
-</div></footer>
-<script src="assets/main.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#102b4e">
+    <title>Our Clients | Kanyonyo & Associates CPA</title>
+    <meta name="description" content="Organisations in Kenya and the region supported by Kanyonyo & Associates CPA across tax, accounting and advisory.">
+    <link rel="canonical" href="https://kanyonyo-cpa.co.ke/clients.html">
+    <link rel="icon" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/home.css">
+    <link rel="stylesheet" href="assets/clients.css">
+  </head>
+  <body class="clients-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="Kanyonyo & Associates CPA home">
+          <img src="assets/logo.png" alt="Kanyonyo & Associates CPA">
+        </a>
+
+        <button class="menu-toggle" id="burger" type="button" aria-expanded="false" aria-controls="primary-menu">
+          <span class="menu-toggle-lines" aria-hidden="true"><i></i><i></i></span>
+          <span class="menu-toggle-label">Menu</span>
+        </button>
+
+        <div class="nav-menu" id="primary-menu">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="services.html">Services</a>
+          <a href="industries.html">Industries</a>
+          <a href="clients.html" aria-current="page">Our Clients</a>
+          <a class="nav-mobile-contact" href="contact.html">Contact Us</a>
+        </div>
+
+        <a class="button button-small nav-contact" href="contact.html">Contact us <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+
+      <!-- A. Hero -->
+      <section class="clients-hero">
+        <div class="page-width clients-hero-inner">
+          <div class="clients-hero-copy" data-aos="fade-up" data-aos-duration="800">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Our clients</p>
+            <h1>Organisations making an impact across the region.</h1>
+            <p class="clients-hero-intro">We work with organisations operating across different sectors, from established Kenyan businesses to regional development and humanitarian organisations.</p>
+            <div class="clients-hero-actions">
+              <a class="button" href="#client-portfolio">View the portfolio <span aria-hidden="true">↓</span></a>
+              <a class="text-link" href="contact.html">Start a conversation <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="clients-hero-note"><span class="clients-hero-rule" aria-hidden="true"></span><span>Kenya <b>·</b> Somalia <b>·</b> Regional</span></div>
+          </div>
+
+          <div class="clients-hero-visual" data-aos="fade-left" data-aos-delay="120" data-aos-duration="900">
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1500&q=85" alt="Modern commercial buildings in a business district" fetchpriority="high">
+            <div class="clients-image-caption">
+              <span>Organisations we support</span>
+              <strong>Accounts, tax and advisory in practice.</strong>
+            </div>
+            <span class="clients-image-index" aria-hidden="true">01 <i>/</i> 02</span>
+          </div>
+        </div>
+        <div class="clients-hero-rule" aria-hidden="true"></div>
+      </section>
+
+      <!-- B. Portfolio introduction -->
+      <section class="clients-intro page-width">
+        <div class="clients-intro-text" data-aos="fade-up" data-aos-duration="800">
+          <p class="eyebrow"><span class="eyebrow-line"></span> The portfolio</p>
+          <h2>Different sectors. Shared commitment.</h2>
+          <p>Our client portfolio reflects the breadth of work taking place across the private, public-interest and development sectors. The organisations below represent businesses and institutions in Kenya and neighbouring markets, with a particular presence in Kenya and Somalia.</p>
+        </div>
+      </section>
+
+      <!-- C. Kenyan companies -->
+      <section class="clients-kenyan" id="client-portfolio">
+        <div class="page-width clients-kenyan-inner">
+          <div class="clients-kenyan-heading" data-aos="fade-up">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Kenyan companies</p>
+            <h2>Businesses across the Kenyan economy.</h2>
+            <p>Businesses contributing to key areas of the Kenyan economy, including manufacturing, hospitality, property, healthcare and agriculture.</p>
+          </div>
+
+          <div class="client-list" data-aos="fade-up" data-aos-delay="100">
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="160">
+              <span class="client-number">01</span>
+              <div>
+                <h3>Pumping Hydraulics Ltd</h3>
+                <p class="client-desc">Hydraulic machinery and components supporting heavy-duty equipment and fluid systems.</p>
+                <div class="client-meta"><span class="client-sector">Engineering and manufacturing</span><span class="client-divider">·</span><span class="client-location">Kenya</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="220">
+              <span class="client-number">02</span>
+              <div>
+                <h3>Apollo Ventures Ltd</h3>
+                <p class="client-desc">Hospitality business operating hotels in Nairobi and Nanyuki, providing accommodation, dining and conferencing services.</p>
+                <div class="client-meta"><span class="client-sector">Hospitality</span><span class="client-divider">·</span><span class="client-location">Kenya</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="280">
+              <span class="client-number">03</span>
+              <div>
+                <h3>Wananchi Housing & Estate Ltd</h3>
+                <p class="client-desc">Real estate development and housing projects.</p>
+                <div class="client-meta"><span class="client-sector">Real estate</span><span class="client-divider">·</span><span class="client-location">Kenya</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="340">
+              <span class="client-number">04</span>
+              <div>
+                <h3>Transmarigold Hospital</h3>
+                <p class="client-desc">Healthcare institution providing services to individuals and families in its community.</p>
+                <div class="client-meta"><span class="client-sector">Healthcare</span><span class="client-divider">·</span><span class="client-location">Kenya</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="400">
+              <span class="client-number">05</span>
+              <div>
+                <h3>Super Aluminium Ltd</h3>
+                <p class="client-desc">Aluminium, glass and steel fabrication for construction and related applications.</p>
+                <div class="client-meta"><span class="client-sector">Fabrication and manufacturing</span><span class="client-divider">·</span><span class="client-location">Kenya</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="460">
+              <span class="client-number">06</span>
+              <div>
+                <h3>Shania Farms Ltd</h3>
+                <p class="client-desc">Farm produce supply to households, restaurants and retail outlets.</p>
+                <div class="client-meta"><span class="client-sector">Agriculture</span><span class="client-divider">·</span><span class="client-location">Kenya</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Regional organisations -->
+      <section class="clients-regional">
+        <div class="page-width clients-regional-inner">
+          <div class="clients-regional-heading" data-aos="fade-up">
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Regional organisations</p>
+            <h2>Development, humanitarian and community partners.</h2>
+            <p>Organisations working across community development, humanitarian response, peacebuilding, education and essential services.</p>
+          </div>
+
+          <div class="client-list" data-aos="fade-up" data-aos-delay="100">
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="160">
+              <span class="client-number">07</span>
+              <div>
+                <h3>ALDEF (Kenya)</h3>
+                <p class="client-desc">Education, climate response and food security initiatives supporting marginalised communities.</p>
+                <div class="client-meta"><span class="client-sector">Development</span><span class="client-divider">·</span><span class="client-location">Kenya</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="220">
+              <span class="client-number">08</span>
+              <div>
+                <h3>RMSLS (Somalia)</h3>
+                <p class="client-desc">Logistics, freight forwarding and air charter services for humanitarian and commercial operations.</p>
+                <div class="client-meta"><span class="client-sector">Logistics</span><span class="client-divider">·</span><span class="client-location">Somalia</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="280">
+              <span class="client-number">09</span>
+              <div>
+                <h3>Somalia Women Solidarity Organization (SWSO)</h3>
+                <p class="client-desc">Peacebuilding and programmes supporting women's economic participation and empowerment.</p>
+                <div class="client-meta"><span class="client-sector">Women's empowerment</span><span class="client-divider">·</span><span class="client-location">Somalia</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="340">
+              <span class="client-number">10</span>
+              <div>
+                <h3>Daryeel Bulsho Guud (DBG)</h3>
+                <p class="client-desc">Community programmes in health, education, water and climate resilience.</p>
+                <div class="client-meta"><span class="client-sector">Community development</span><span class="client-divider">·</span><span class="client-location">Somalia</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="400">
+              <span class="client-number">11</span>
+              <div>
+                <h3>ADRO</h3>
+                <p class="client-desc">Humanitarian and development work focused on livelihoods, education, health and shelter.</p>
+                <div class="client-meta"><span class="client-sector">Humanitarian services</span><span class="client-divider">·</span><span class="client-location">Somalia</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="460">
+              <span class="client-number">12</span>
+              <div>
+                <h3>Somalia Peace Line (SPL)</h3>
+                <p class="client-desc">Peacebuilding, human rights and governance work with communities and civil society.</p>
+                <div class="client-meta"><span class="client-sector">Peace and governance</span><span class="client-divider">·</span><span class="client-location">Somalia</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="520">
+              <span class="client-number">13</span>
+              <div>
+                <h3>Mandhere Relief and Development Organization (MARDO)</h3>
+                <p class="client-desc">Emergency relief and longer-term resilience initiatives.</p>
+                <div class="client-meta"><span class="client-sector">Relief and resilience</span><span class="client-divider">·</span><span class="client-location">Somalia</span></div>
+              </div>
+            </article>
+            <article class="client-entry" data-aos="fade-up" data-aos-delay="580">
+              <span class="client-number">14</span>
+              <div>
+                <h3>Somalia Women Development Centre (SWDC)</h3>
+                <p class="client-desc">Legal aid, advocacy, education and protection for women and vulnerable groups.</p>
+                <div class="client-meta"><span class="client-sector">Legal aid and protection</span><span class="client-divider">·</span><span class="client-location">Somalia</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. Closing call to action -->
+      <section class="clients-closing">
+        <div class="page-width clients-closing-inner" data-aos="fade-up">
+          <div>
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Get in touch</p>
+            <h2>Good financial decisions start with a clear conversation.</h2>
+            <p>Speak to our team about your organisation's tax, accounting and financial needs.</p>
+          </div>
+          <a class="button button-light" href="contact.html">Get in touch <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-main">
+        <div class="footer-brand">
+          <a href="index.html"><img src="assets/logo.png" alt="Kanyonyo & Associates CPA"></a>
+          <p>Accounting, tax, audit and business advisory support for businesses and organisations.</p>
+        </div>
+        <div class="footer-column"><h3>Explore</h3><a href="index.html">Home</a><a href="about.html">About us</a><a href="services.html">Services</a><a href="industries.html">Industries</a><a href="clients.html">Our clients</a><a href="contact.html">Contact</a></div>
+        <div class="footer-column"><h3>Contact</h3><a href="tel:+254722670127">+254 722 670 127</a><a href="mailto:info@apsis.co.ke">info@apsis.co.ke</a><p>Njoki House, Waiyaki Way<br>Kikuyu Town, Kenya</p></div>
+      </div>
+      <div class="footer-bottom page-width"><span>© <span id="year">2026</span> Kanyonyo &amp; Associates CPA. All rights reserved.</span><a href="#main">Back to top ↑</a></div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/main.js"></script>
+  </body>
 </html>
