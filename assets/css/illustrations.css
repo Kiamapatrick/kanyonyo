@@ -26,3 +26,7 @@
   /* Shrinks the artwork on short screens so it stays inside the first view. */
   .home-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
 }
+
+@media (max-width: 820px) {
+  .hero-brand .hero-brand-logo { animation-name: kn-fade; }
+}

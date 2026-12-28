@@ -1,3 +1,4 @@
+/*main.js */
 (() => {
   const header = document.querySelector('.site-header');
   const nav = header || document.querySelector('nav');
@@ -35,7 +36,7 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (window.AOS && !reduceMotion) {
+  if (window.AOS && !reduceMotion && window.matchMedia('(min-width: 821px)').matches) {
     window.AOS.init({
       duration: 720,
       easing: 'ease-out-cubic',
