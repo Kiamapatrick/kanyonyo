@@ -1,6 +1,6 @@
 # Kanyonyo & Associates CPA website
 
-Static marketing website for an accounting, tax and advisory practice in Kikuyu Town, Kenya.
+Static marketing website for an accounting, tax and advisory practice in Westlands, Nairobi, Kenya.
 
 - **Stack:** plain HTML, CSS and JavaScript only. No build step, no framework, no PHP.
 - **Pages:** Home (`index.html`), About Us, Services, Industries, Our Clients, Contact Us, plus `404.html`.
@@ -16,16 +16,17 @@ Static marketing website for an accounting, tax and advisory practice in Kikuyu 
 | `services.html` | Services — tax, accounting and advisory with detail items |
 | `industries.html` | Industries served |
 | `clients.html` | Our clients |
-| `contact.html` | Contact — phone, email, office, hours and map link (no form) |
+| `contact.html` | Contact — Web3Forms enquiry form, phone, email, Westlands office, hours and Google Maps |
+| `privacy.html` | Privacy Policy — how enquiry data is collected, used and protected |
 | `404.html` | Missing-page fallback, wired by `.htaccess` |
 
-`assets/` holds `style.css`, `main.js`, `logo.png` and `favicon.png`.
+`assets/css/` holds `home.css` and page stylesheets; `assets/js/` holds `main.js`, `insights.js`, and `belts.js`; `assets/img/` holds `logo.png` and `favicon.png`; `assets/illustrations/` holds the SVG illustrations.
 
 Navigation and the footer are repeated in every HTML file, so edit all of them together.
 
 ## Contact
 
-`contact.html` lists phone, email, office and hours only. There is no form or form handler. If you want a form later, point its `action` at a form service that returns `{"ok": true}`.
+`contact.html` includes a frontend enquiry form connected to Web3Forms (`https://api.web3forms.com/submit`), plus direct phone, email, office and hours details.
 
 ## Add a photo
 

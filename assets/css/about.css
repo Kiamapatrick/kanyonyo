@@ -1,5 +1,5 @@
 /* About page: shares the homepage design system in home.css. */
-.about-hero { position: relative; overflow: hidden; background: linear-gradient(90deg, #fff 0%, #fff 59%, #f5f4f0 59%, #f5f4f0 100%); }
+.about-hero { position: relative; overflow: hidden; background: linear-gradient(90deg, #fff 0%, #fff 59%, var(--paper) 59%, var(--paper) 100%); }
 .about-hero-inner { display: grid; min-height: 590px; grid-template-columns: 1.02fr .98fr; align-items: center; gap: clamp(48px, 7vw, 100px); padding-block: 74px 82px; }
 .about-hero-copy { position: relative; z-index: 2; padding-block: 10px; }
 .about-hero-copy h1 { max-width: 700px; font-size: clamp(2.65rem, 5.2vw, 4.9rem); }
@@ -8,14 +8,6 @@
 .about-hero-note { display: flex; align-items: center; gap: 10px; margin-top: 52px; color: #74808c; font-size: .72rem; font-weight: 600; letter-spacing: .06em; }
 .about-hero-note > span { width: 28px; height: 1px; background: var(--gold); }
 .about-hero-note b { color: var(--gold); }
-.about-hero-visual { position: relative; min-height: 445px; margin-right: calc((min(1240px, 100vw - 64px) - 100vw) / 2); }
-.about-hero-visual::before { position: absolute; z-index: 0; top: -22px; right: 42px; width: 39%; height: 39%; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); content: ""; }
-.about-hero-visual img { position: relative; z-index: 1; width: 100%; height: 445px; object-fit: cover; }
-.about-hero-caption { position: absolute; z-index: 2; right: -1px; bottom: 26px; display: flex; max-width: 310px; flex-direction: column; gap: 7px; padding: 19px 23px; background: var(--white); color: var(--navy); box-shadow: 0 12px 34px rgba(16,43,78,.12); }
-.about-hero-caption span { color: var(--gold); font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.about-hero-caption strong { font-family: var(--serif); font-size: .86rem; font-weight: 400; line-height: 1.6; }
-.about-hero-index { position: absolute; z-index: 2; top: 20px; right: 22px; color: white; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
-.about-hero-index i { padding-inline: 5px; color: var(--gold-light); font-style: normal; }
 .about-hero-rule { position: absolute; right: 0; bottom: 0; left: 0; height: 5px; background: linear-gradient(90deg, var(--gold) 0 16%, transparent 16% 100%); }
 
 .about-practice-band { background: var(--paper); }
@@ -37,7 +29,7 @@
 .principal-side-note span:last-child { max-width: 180px; color: rgba(255,255,255,.65); font-size: .7rem; line-height: 1.5; }
 .principal-profile { padding: 39px 42px 34px; background: var(--white); color: var(--ink); }
 .principal-profile-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 27px; border-bottom: 1px solid var(--line); }
-.profile-label { display: block; margin-bottom: 11px; color: var(--gold); font-size: .65rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.profile-label { display: block; margin-bottom: 11px; color: var(--navy); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .principal-profile h3 { margin: 0 0 8px; font-size: clamp(1.35rem, 2.1vw, 1.9rem); line-height: 1.35; }
 .profile-registration { margin: 0; color: var(--muted); font-size: .8rem; }
 .profile-registration span { padding-inline: 5px; color: var(--gold); }
@@ -54,7 +46,7 @@
 .purpose-intro > p:last-child { max-width: 400px; color: var(--muted); font-size: .9rem; }
 .purpose-list { border-top: 1px solid var(--line); }
 .purpose-item { display: grid; grid-template-columns: 125px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); }
-.purpose-number { padding-top: 7px; color: var(--gold); font-size: .67rem; font-weight: 700; letter-spacing: .1em; }
+.purpose-number { padding-top: 7px; color: var(--navy); font-size: .75rem; font-weight: 700; letter-spacing: .1em; }
 .purpose-item h3 { margin-bottom: 9px; font-size: 1.3rem; }
 .purpose-item p { max-width: 470px; margin: 0; color: var(--muted); font-size: .85rem; }
 
@@ -65,21 +57,21 @@
 .about-values-grid { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 42px; }
 .about-value { padding: 4px 0 28px; border-bottom: 1px solid #d8dcdd; }
 .about-value:nth-child(n+3) { padding-top: 27px; }
-.about-value > span { display: inline-block; margin-bottom: 13px; color: var(--gold); font-size: .7rem; font-weight: 700; letter-spacing: .1em; }
+.about-value > span { display: inline-block; margin-bottom: 13px; color: var(--navy); font-size: .75rem; font-weight: 700; letter-spacing: .1em; }
 .about-value h3 { margin-bottom: 9px; font-size: 1.22rem; }
 .about-value p { max-width: 290px; margin: 0; color: var(--muted); font-size: .82rem; }
 
 .about-working-section { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: clamp(58px, 9vw, 125px); padding-block: 116px; }
 .about-working-image { position: relative; padding: 0 0 30px 30px; }
 .about-working-image::before { position: absolute; top: -22px; right: -20px; bottom: 0; left: 0; border: 1px solid var(--gold); content: ""; }
-.about-working-image img { position: relative; z-index: 1; width: 100%; height: 460px; object-fit: cover; }
+.about-working-image img { position: relative; z-index: 1; width: 100%; height: clamp(280px, 36vw, 460px); object-fit: cover; }
 .working-image-label { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 11px; padding: 13px 18px; background: var(--navy); color: var(--white); font-size: .73rem; font-weight: 600; }
 .working-image-label span { width: 22px; height: 1px; background: var(--gold-light); }
 .about-working-copy h2 { max-width: 610px; }
 .about-working-copy > p:not(.eyebrow) { max-width: 600px; color: var(--muted); font-size: .9rem; }
 .working-points { display: grid; gap: 19px; margin: 27px 0 29px; padding: 0; list-style: none; }
 .working-points li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; }
-.working-points li > span { padding-top: 3px; color: var(--gold); font-size: .68rem; font-weight: 700; }
+.working-points li > span { padding-top: 3px; color: var(--navy); font-size: .75rem; font-weight: 700; }
 .working-points strong { display: block; margin-bottom: 3px; color: var(--navy); font-size: .87rem; }
 .working-points p { max-width: 480px; margin: 0; color: var(--muted); font-size: .82rem; }
 
@@ -92,7 +84,6 @@
 
 @media (max-width: 1050px) {
   .about-hero-inner { min-height: 550px; gap: 48px; }
-  .about-hero-visual, .about-hero-visual img { min-height: 410px; height: 410px; }
   .principal-layout, .purpose-section, .about-values-layout { gap: 55px; }
   .principal-profile { padding: 32px; }
 }
@@ -101,10 +92,6 @@
   .about-hero { background: #fff; }
   .about-hero-inner { min-height: 0; grid-template-columns: 1fr; gap: 43px; padding-block: 64px 62px; }
   .about-hero-copy { max-width: 660px; }
-  .about-hero-visual { min-height: 0; margin: 0; padding-right: 20px; }
-  .about-hero-visual img { height: min(62vw, 430px); min-height: 275px; }
-  .about-hero-visual::before { top: -14px; right: 0; }
-  .about-hero-caption { right: -1px; bottom: 20px; }
   .about-hero-note { margin-top: 36px; }
   .practice-band-inner { grid-template-columns: 1fr; gap: 17px; }
   .about-story, .principal-layout, .purpose-section, .about-values-layout, .about-working-section { grid-template-columns: 1fr; gap: 40px; padding-block: 80px; }
@@ -123,10 +110,6 @@
   .about-hero-intro { font-size: .98rem; }
   .about-hero-links { align-items: flex-start; flex-direction: column; gap: 17px; }
   .about-hero-note { margin-top: 28px; }
-  .about-hero-visual { padding-right: 12px; }
-  .about-hero-visual img { height: 295px; min-height: 0; }
-  .about-hero-caption { right: -1px; bottom: 14px; max-width: 245px; padding: 13px 15px; }
-  .about-hero-caption strong { font-size: .76rem; }
   .practice-band-inner { padding-block: 30px; }
   .about-story, .principal-layout, .purpose-section, .about-values-layout, .about-working-section { gap: 30px; padding-block: 64px; }
   .principal-profile { padding: 25px 21px; }

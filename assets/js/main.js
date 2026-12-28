@@ -84,6 +84,41 @@
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
+  // Web3Forms contact form submission
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = document.getElementById('form-status');
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      if (!status || !submitBtn) return;
+
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      status.classList.remove('is-error');
+      status.textContent = 'Sending your enquiry...';
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(contactForm)
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || 'Submission failed');
+        contactForm.reset();
+        status.textContent = 'Thank you. Your enquiry has been sent and we will respond shortly.';
+      } catch (error) {
+        status.classList.add('is-error');
+        status.textContent = 'We could not send your enquiry right now. Please call +254 722 670 127 or email info@apsis.co.ke.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    });
+  }
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (window.AOS && !reduceMotion && window.matchMedia('(min-width: 821px)').matches) {
     window.AOS.init({
@@ -100,35 +135,6 @@
       element.removeAttribute('data-aos');
       element.removeAttribute('data-aos-delay');
       element.removeAttribute('data-aos-duration');
-    });
-  }
-
-  // Keep the shared contact-form handler available for pages that include #f.
-  const form = document.getElementById('f');
-  if (form) {
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const status = document.getElementById('status');
-      const button = form.querySelector('button[type="submit"], button:not([type])');
-      if (!status || !button) return;
-
-      button.disabled = true;
-      status.textContent = 'Sending your message…';
-
-      try {
-        const response = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form)
-        });
-        const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error('Message submission failed');
-        form.reset();
-        status.textContent = 'Your message has been sent.';
-      } catch (error) {
-        status.textContent = 'Your message was not sent. Please email or call us using the details on this page.';
-      } finally {
-        button.disabled = false;
-      }
     });
   }
 })();

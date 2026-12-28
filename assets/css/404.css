@@ -1,16 +1,4 @@
-/* 404 page: matches the shared design system in home.css with the
-   Kanyonyo brand palette (#061E5D navy, #FFB41C gold, #F4F5F7 paper). */
-:root {
-  --navy: #061E5D;
-  --navy-deep: #04102d;
-  --gold: #FFB41C;
-  --gold-light: #fde06a;
-  --ink: #1B1F27;
-  --muted: #555f6e;
-  --line: #d9dee7;
-  --paper: #F4F5F7;
-  --white: #ffffff;
-}
+/* 404 page: uses the shared brand tokens from home.css. */
 
 .error-hero {
   position: relative;
@@ -85,7 +73,7 @@
 .error-panel-label {
   margin: 0 0 14px;
   color: var(--muted);
-  font-size: .68rem;
+  font-size: .72rem;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;

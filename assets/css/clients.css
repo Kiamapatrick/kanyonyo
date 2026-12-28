@@ -1,18 +1,4 @@
-/* Clients page: shares the homepage design system in home.css.
-   Colour tokens are overridden here to the Kanyonyo brand values
-   (navy #061E5D, gold #FFB41C, paper #F4F5F7, ink #1B1F27) so the
-   shared components render in the brand palette on this page only. */
-:root {
-  --navy: #061E5D;
-  --navy-deep: #04102d;
-  --gold: #FFB41C;
-  --gold-light: #fde06a;
-  --ink: #1B1F27;
-  --muted: #555f6e;
-  --line: #d9dee7;
-  --paper: #F4F5F7;
-  --white: #ffffff;
-}
+/* Clients page: uses the shared brand tokens from home.css. */
 
 /* --------------------------------------------------------------
    Hero
@@ -45,40 +31,6 @@
 }
 .clients-hero-note > .clients-note-rule { width: 28px; height: 1px; background: var(--gold); }
 .clients-hero-note b { color: var(--gold); }
-.clients-hero-visual {
-  position: relative; min-height: 490px;
-  margin-right: calc((min(1240px, 100vw - 64px) - 100vw) / 2);
-}
-.clients-hero-visual::before {
-  position: absolute; z-index: 0; top: -24px; right: 42px;
-  width: 40%; height: 40%;
-  border-top: 1px solid var(--gold); border-right: 1px solid var(--gold);
-  content: "";
-}
-.clients-hero-visual img {
-  position: relative; z-index: 1; width: 100%; height: 490px;
-  object-fit: cover; object-position: center;
-}
-.clients-image-caption {
-  position: absolute; z-index: 2; right: -1px; bottom: 26px;
-  display: flex; max-width: 300px; flex-direction: column; gap: 5px;
-  padding: 19px 24px 20px; background: var(--white); color: var(--navy);
-  box-shadow: 0 12px 34px rgba(6,30,93,.12);
-  font-family: var(--serif); font-size: .94rem; line-height: 1.55;
-}
-.clients-image-caption span {
-  color: var(--gold); font-family: var(--sans); font-size: .62rem;
-  font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-}
-.clients-image-caption strong {
-  font-family: var(--serif); font-size: .86rem; font-weight: 400; line-height: 1.6;
-}
-.clients-image-index {
-  position: absolute; right: 22px; top: 20px; z-index: 2;
-  color: white; font-size: .72rem; font-weight: 600; letter-spacing: .12em;
-  text-shadow: 0 1px 6px rgba(0,0,0,.4);
-}
-.clients-image-index i { padding-inline: 5px; color: var(--gold-light); font-style: normal; }
 .clients-hero-rule {
   position: absolute; right: 0; bottom: 0; left: 0; height: 5px;
   background: linear-gradient(90deg, var(--gold) 0 16%, transparent 16% 100%);
@@ -104,8 +56,8 @@
 }
 .clients-summary-kicker {
   margin: 0 0 18px;
-  color: var(--gold);
-  font-size: .65rem;
+  color: var(--navy);
+  font-size: .72rem;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -195,8 +147,8 @@
 }
 .client-number {
   padding-top: 4px;
-  color: var(--gold);
-  font-size: .7rem;
+  color: var(--navy);
+  font-size: .75rem;
   font-weight: 700;
   letter-spacing: .1em;
 }
@@ -205,7 +157,7 @@
 .client-meta { display: flex; flex-wrap: wrap; gap: 10px 16px; }
 .client-sector, .client-location {
   color: var(--navy);
-  font-size: .68rem;
+  font-size: .72rem;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -241,7 +193,6 @@
    -------------------------------------------------------------- */
 @media (max-width: 1050px) {
   .clients-hero-inner { min-height: 590px; gap: 48px; }
-  .clients-hero-visual, .clients-hero-visual img { min-height: 430px; height: 430px; }
   .client-list { gap: 26px 34px; }
   .clients-kenyan, .clients-regional { padding-block: 90px 80px; }
 }
@@ -253,10 +204,6 @@
     padding-block: 64px 62px;
   }
   .clients-hero-copy { max-width: 660px; }
-  .clients-hero-visual { min-height: 0; margin: 0; padding-right: 20px; }
-  .clients-hero-visual img { height: min(62vw, 430px); min-height: 275px; }
-  .clients-hero-visual::before { top: -14px; right: 0; }
-  .clients-image-caption { right: -1px; bottom: 20px; }
   .clients-hero-note { margin-top: 36px; }
   .client-list { grid-template-columns: 1fr; gap: 24px 0; }
   .clients-intro {
@@ -275,8 +222,6 @@
   .clients-hero-inner { gap: 34px; padding-block: 52px 48px; }
   .clients-hero-intro { font-size: .98rem; }
   .clients-hero-actions { align-items: flex-start; flex-direction: column; gap: 17px; }
-  .clients-hero-visual img { height: 300px; min-height: 0; }
-  .clients-image-caption { right: -1px; bottom: 14px; max-width: 245px; padding: 13px 15px; }
   .clients-summary-item { padding: 16px 14px; }
   .clients-summary-label { font-size: .78rem; }
   .clients-summary-note { font-size: .72rem; }
