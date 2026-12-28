@@ -95,3 +95,22 @@
     observer.disconnect();
   }, { threshold: 0.35 }).observe(art);
 })();
+
+/* The cover follows the scroll. Without JS or with reduced motion it stays fully shown. */
+(() => {
+  const frame = document.querySelector('.work-cover-frame');
+  if (!frame || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const vh = window.innerHeight;
+    const progress = (vh * 0.5 - frame.getBoundingClientRect().top) / (vh * 0.35);
+    frame.style.setProperty('--cover', Math.min(1, Math.max(0, progress)).toFixed(3));
+  };
+  const queue = () => {
+    if (!queued) { queued = true; window.requestAnimationFrame(update); }
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+})();

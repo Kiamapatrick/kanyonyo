@@ -44,3 +44,9 @@
   .about-hero .about-hero-note { margin-top: 28px; }
   .about-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
 }
+
+/* How we work: a navy cover rises over the photo as the page scrolls */
+.work-cover-frame { position: relative; z-index: 1; overflow: hidden; }
+.work-cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 24px; background: #061E5D; transform: translateY(calc((1 - var(--cover, 1)) * 101%)); }
+.work-cover p { margin: 0; color: #fff; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.2; text-align: center; }
+.work-cover-mark { width: 72px; height: 14px; background: #FFB41C; clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); }
