@@ -3,7 +3,7 @@
      Clear space kept empty for it: x 78-522, y 158-360. -->
 <style>
   .l{fill:none;stroke:#061E5D;stroke-opacity:.34;stroke-width:1;stroke-dasharray:1 1;animation:draw 1.1s cubic-bezier(.65,0,.35,1) backwards}
-  .g{stroke:#FFB41C;stroke-opacity:1;stroke-width:1.5}
+  .g{stroke:#F5B646;stroke-opacity:1;stroke-width:1.5}
   .ring{stroke-opacity:.16;animation-duration:2.2s}
   .frame{stroke-opacity:.55}
   .in{animation:settle 1s cubic-bezier(.16,1,.3,1) backwards}
@@ -28,7 +28,7 @@
   <path class="l" style="animation-delay:1.13s" pathLength="1" d="M212.0 360L302.8 470"/>
   <g class="drift"><path class="in" style="--x:44px;--y:0px;animation-delay:1.9s" fill="#061E5D" d="M316.6 470H564l-22 26H337.6Z"/></g>
   <path class="in" style="--x:-36px;--y:0px;animation-delay:2.05s" fill="#061E5D" d="M36 36h50l-12 14H36Z"/>
-  <g class="drift" style="animation-delay:6s"><path class="in" style="--x:-18px;--y:22px;animation-delay:2.5s" fill="#FFB41C" d="M518 36h46l-30 37h-46Z"/></g>
-  <path class="in" style="--x:-28px;--y:0px;animation-delay:2.65s" fill="#FFB41C" d="M36 478h92v4H36Z"/>
+  <g class="drift" style="animation-delay:6s"><path class="in" style="--x:-18px;--y:22px;animation-delay:2.5s" fill="#F5B646" d="M518 36h46l-30 37h-46Z"/></g>
+  <path class="in" style="--x:-28px;--y:0px;animation-delay:2.65s" fill="#F5B646" d="M36 478h92v4H36Z"/>
 <path class="l g" style="animation-delay:2.7s" pathLength="1" d="M480.3 78.7a255 255 0 0 1 61.3 99.7"/>
 </svg>

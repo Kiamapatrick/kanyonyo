@@ -5,7 +5,7 @@
   .t{stroke-width:6;stroke-opacity:.8}
   .short{stroke-opacity:.45}
   .r{stroke-opacity:.18}
-  .g{stroke:#FFB41C;stroke-opacity:1;stroke-width:3}
+  .g{stroke:#F5B646;stroke-opacity:1;stroke-width:3}
   .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}
   .open{transform-box:fill-box;animation:open 1s cubic-bezier(.65,0,.35,1) backwards}
   .left{transform-origin:right center}
@@ -17,7 +17,7 @@
   @keyframes tab{from{opacity:0;transform:translateX(-40px)}}
 </style>
   <path class="l ring" style="animation-delay:0.2s" pathLength="1" d="M300 25a235 235 0 1 1-.1 0"/>
-  <path class="tab" style="animation-delay:1.3s" fill="#FFB41C" d="M520 130H566L554 184H520Z"/>
+  <path class="tab" style="animation-delay:1.3s" fill="#F5B646" d="M520 130H566L554 184H520Z"/>
   <path class="tab" style="animation-delay:1.5s" fill="#061E5D" d="M520 200H566L554 254H520Z"/>
   <path class="tab" style="animation-delay:1.7s" fill="#061E5D" d="M520 270H566L554 324H520Z"/>
   <path class="tab" style="animation-delay:1.9s" fill="#061E5D" d="M520 340H566L554 394H520Z"/>

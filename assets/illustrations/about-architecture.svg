@@ -4,7 +4,7 @@
   .ring{stroke-opacity:.14;animation-duration:2.4s}
   .faint{stroke-opacity:.16}
   .flute{stroke:#fff;stroke-opacity:.3}
-  .g{stroke:#FFB41C;stroke-opacity:1;stroke-width:1.5}
+  .g{stroke:#F5B646;stroke-opacity:1;stroke-width:1.5}
   .up{animation:up .9s cubic-bezier(.16,1,.3,1) backwards}
   .down{animation:down 1s cubic-bezier(.16,1,.3,1) backwards}
   .col{transform-box:fill-box;transform-origin:bottom;animation:grow 1.1s cubic-bezier(.65,0,.35,1) backwards}
@@ -33,7 +33,7 @@
   <path class="l flute" style="animation-delay:2.21s" pathLength="1" d="M430 226V386"/>
   <path class="up" style="animation-delay:1.8599999999999999s" d="M380 198H460V212H380Z" fill="#fff" stroke="#061E5D"/>
   <path class="down" style="animation-delay:2.0s" d="M108 170H492V198H108Z" fill="#061E5D"/>
-  <path class="down" style="animation-delay:2.35s" d="M150 138H466L450 158H134Z" fill="#FFB41C"/>
+  <path class="down" style="animation-delay:2.35s" d="M150 138H466L450 158H134Z" fill="#F5B646"/>
   <path class="l" style="animation-delay:2.5s" pathLength="1" d="M206 126L300 62L394 126"/>
   <path class="l" style="animation-delay:2.8s" pathLength="1" d="M54 170V452M46 170H62M46 452H62"/>
   <path class="l g" style="animation-delay:3.0s" pathLength="1" d="M466.2 83.8a235 235 0 0 1 56.5 91.9"/>

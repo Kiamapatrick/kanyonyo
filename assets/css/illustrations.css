@@ -49,7 +49,7 @@
 .work-cover-frame { position: relative; z-index: 1; overflow: hidden; }
 .work-cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 24px; background: #061E5D; transform: translateY(calc((1 - var(--cover, 1)) * 101%)); }
 .work-cover p { margin: 0; color: #fff; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.2; text-align: center; }
-.work-cover-mark { width: 72px; height: 14px; background: #FFB41C; clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); }
+.work-cover-mark { width: 72px; height: 14px; background: #F5B646; clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); }
 
 /* Services hero */
 .services-hero { background: #fff; }
@@ -80,7 +80,7 @@
 /* Sector icons: drawn by default, redrawn on scroll when motion is allowed */
 .sector-icon { display: block; width: 48px; height: 48px; margin-bottom: 16px; fill: none; stroke: #061E5D; stroke-width: 1.5; }
 .sector-icon path { stroke-dasharray: 1 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1); }
-.sector-icon .gold { stroke: #FFB41C; stroke-width: 2.5; transition-delay: .7s; }
+.sector-icon .gold { stroke: #F5B646; stroke-width: 2.5; transition-delay: .7s; }
 .sector-icon.is-waiting path { stroke-dashoffset: 1; opacity: 0; transition: none; }
 
 /* Clients hero */
