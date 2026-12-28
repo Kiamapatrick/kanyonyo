@@ -10,17 +10,30 @@
 
   // --- Active navigation state: highlight the link matching the current route ---
   (function setActiveLink() {
-    const path = location.pathname.replace(/\/+$/, '') || '/';
+    const currentFile = (() => {
+      try {
+        const pathname = new URL(location.href).pathname;
+        const file = pathname.split('/').pop();
+        return file || 'index.html';
+      } catch (e) {
+        return 'index.html';
+      }
+    })();
+
     navLinks.forEach((link) => {
       const href = link.getAttribute('href');
       if (!href) return;
       try {
-        const linkPath = new URL(href, location.origin).pathname.replace(/\/+$/, '') || '/';
-        let active = linkPath === path;
-        if (!active && path === '/') {
-          active = href === 'index.html' || linkPath === '/index.html';
+        const linkFile = (() => {
+          const pathname = new URL(href, location.href).pathname;
+          const file = pathname.split('/').pop();
+          return file || 'index.html';
+        })();
+        if (linkFile === currentFile) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
         }
-        link.setAttribute('aria-current', active ? 'page' : 'false');
       } catch (e) {
         // ignore malformed hrefs
       }
