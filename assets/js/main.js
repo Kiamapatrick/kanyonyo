@@ -1,12 +1,14 @@
-/*main.js */
+/* main.js */
 (() => {
-  const header = document.querySelector('.site-header');
   const html = document.documentElement;
+  const header = document.querySelector('.site-header');
   const nav = header || document.querySelector('nav');
   const burger = document.getElementById('burger');
   const overlay = document.getElementById('nav-overlay');
   const overlayClose = document.getElementById('overlay-close');
   const navLinks = document.querySelectorAll('.nav-pill a, .nav-blogs, .nav-overlay a');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   // --- Active navigation state: highlight the link matching the current route ---
   (function setActiveLink() {
@@ -24,11 +26,12 @@
       const href = link.getAttribute('href');
       if (!href) return;
       try {
-        const linkFile = (() => {
-          const pathname = new URL(href, location.href).pathname;
-          const file = pathname.split('/').pop();
-          return file || 'index.html';
-        })();
+        const url = new URL(href, location.href);
+        if (url.origin !== location.origin) {
+          link.removeAttribute('aria-current');
+          return;
+        }
+        const linkFile = url.pathname.split('/').pop() || 'index.html';
         if (linkFile === currentFile) {
           link.setAttribute('aria-current', 'page');
         } else {
@@ -40,12 +43,82 @@
     });
   })();
 
+  // --- Desktop nav entrance & sliding active indicator ---
+  const desktopMQ = window.matchMedia('(min-width: 1025px)');
+  if (!reduceMotion && desktopMQ.matches && header) {
+    html.classList.add('nav-ready');
+  }
+
+  const navPill = document.querySelector('.nav-pill');
+  let indicator = null;
+  const positionIndicator = (target) => {
+    if (!navPill || !indicator || !desktopMQ.matches) return;
+    if (!target) {
+      indicator.style.opacity = '0';
+      return;
+    }
+    const pillRect = navPill.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    indicator.style.width = `${targetRect.width}px`;
+    indicator.style.transform = `translate3d(${targetRect.left - pillRect.left}px, 0, 0)`;
+    indicator.style.opacity = '1';
+  };
+
+  if (navPill) {
+    const activePillLink = navPill.querySelector('a[aria-current="page"]');
+    if (activePillLink) {
+      indicator = document.createElement('span');
+      indicator.className = 'nav-pill-indicator';
+      indicator.setAttribute('aria-hidden', 'true');
+      navPill.classList.add('has-indicator');
+      navPill.prepend(indicator);
+
+      const syncActive = () => {
+        if (!desktopMQ.matches) {
+          indicator.style.opacity = '0';
+          return;
+        }
+        positionIndicator(navPill.querySelector('a[aria-current="page"]'));
+      };
+      const onResizeIndicator = () => window.requestAnimationFrame(syncActive);
+      window.addEventListener('resize', onResizeIndicator, { passive: true });
+      if (desktopMQ.addEventListener) {
+        desktopMQ.addEventListener('change', onResizeIndicator);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncActive);
+      }
+      window.requestAnimationFrame(syncActive);
+    }
+  }
+
+  // --- Compact header state on scroll ---
+  if (header) {
+    let scrollQueued = false;
+    const updateHeader = () => {
+      scrollQueued = false;
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
+    };
+    const onScrollHeader = () => {
+      if (!scrollQueued) {
+        scrollQueued = true;
+        window.requestAnimationFrame(updateHeader);
+      }
+    };
+    window.addEventListener('scroll', onScrollHeader, { passive: true });
+    updateHeader();
+  }
+
+  // --- Mobile navigation overlay ---
   if (header && burger) {
-    const closeMenu = () => {
+    const closeMenu = (restoreFocus = false) => {
+      const wasOpen = burger.getAttribute('aria-expanded') === 'true';
+      if (!wasOpen && !header.classList.contains('menu-open')) return;
       header.classList.remove('menu-open');
       html.classList.remove('menu-open');
       burger.setAttribute('aria-expanded', 'false');
       if (overlay) overlay.setAttribute('aria-hidden', 'true');
+      if (restoreFocus && wasOpen) burger.focus();
     };
 
     const openMenu = () => {
@@ -53,38 +126,44 @@
       html.classList.add('menu-open');
       burger.setAttribute('aria-expanded', 'true');
       if (overlay) overlay.setAttribute('aria-hidden', 'false');
+      if (overlayClose && !reduceMotion) {
+        window.setTimeout(() => overlayClose.focus(), 60);
+      } else if (overlayClose) {
+        overlayClose.focus();
+      }
     };
 
     burger.addEventListener('click', () => {
       const isOpen = burger.getAttribute('aria-expanded') === 'true';
-      if (isOpen) closeMenu(); else openMenu();
+      if (isOpen) closeMenu(true); else openMenu();
     });
 
     navLinks.forEach((link) => {
-      link.addEventListener('click', closeMenu);
+      link.addEventListener('click', () => closeMenu(false));
     });
 
-    if (overlayClose) overlayClose.addEventListener('click', closeMenu);
+    if (overlayClose) overlayClose.addEventListener('click', () => closeMenu(true));
 
     if (overlay) {
       overlay.addEventListener('click', (event) => {
-        if (event.target === overlay) closeMenu();
+        if (event.target === overlay) closeMenu(true);
       });
     }
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeMenu();
+      if (event.key === 'Escape') closeMenu(true);
     });
 
     document.addEventListener('click', (event) => {
-      if (!nav.contains(event.target)) closeMenu();
+      if (nav && !nav.contains(event.target)) closeMenu(false);
     });
   }
 
+  // --- Footer copyright year ---
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // Web3Forms contact form submission
+  // --- Web3Forms contact form submission ---
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
     contactForm.addEventListener('submit', async (event) => {
@@ -119,18 +198,100 @@
     });
   }
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (window.AOS && !reduceMotion && window.matchMedia('(min-width: 821px)').matches) {
+  // --- Magnetic primary CTAs (fine pointers + hover only, max 4.5px) ---
+  if (finePointer && !reduceMotion) {
+    const cleanups = [];
+    const maxPull = 4.5;
+    document.querySelectorAll('.button').forEach((btn) => {
+      let rafId = 0;
+      let tx = 0;
+      let ty = 0;
+
+      const apply = () => {
+        rafId = 0;
+        btn.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+      };
+
+      const onMove = (event) => {
+        const rect = btn.getBoundingClientRect();
+        const relX = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const relY = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+        tx = Math.max(-1, Math.min(1, relX)) * maxPull;
+        ty = Math.max(-1, Math.min(1, relY)) * maxPull;
+        if (!rafId) rafId = window.requestAnimationFrame(apply);
+      };
+
+      const onReset = () => {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        tx = 0;
+        ty = 0;
+        btn.style.transform = '';
+      };
+
+      btn.addEventListener('pointermove', onMove, { passive: true });
+      btn.addEventListener('pointerleave', onReset, { passive: true });
+      btn.addEventListener('blur', onReset);
+
+      cleanups.push(() => {
+        btn.removeEventListener('pointermove', onMove);
+        btn.removeEventListener('pointerleave', onReset);
+        btn.removeEventListener('blur', onReset);
+        if (rafId) window.cancelAnimationFrame(rafId);
+      });
+    });
+
+    window.addEventListener('pagehide', (event) => {
+      if (!event.persisted) cleanups.forEach((fn) => fn());
+    }, { once: true });
+  }
+
+  // --- Meaningful count-up for portfolio summary figures ---
+  const counters = document.querySelectorAll('[data-countup]');
+  if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
+    const animateCounter = (el) => {
+      const rawTarget = el.dataset.countup || el.textContent.trim();
+      const target = parseInt(rawTarget, 10);
+      if (Number.isNaN(target) || target <= 0) return;
+      const padLen = rawTarget.length;
+      const duration = 680;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(eased * target);
+        el.textContent = String(value).padStart(padLen, '0');
+        if (progress < 1) window.requestAnimationFrame(step);
+      };
+      window.requestAnimationFrame(step);
+    };
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.4 });
+
+    counters.forEach((el) => counterObserver.observe(el));
+  }
+
+  // --- Restrained AOS scroll reveals (progressive enhancement) ---
+  if (window.AOS && !reduceMotion && window.matchMedia('(min-width: 768px)').matches) {
+    html.classList.add('has-aos');
     window.AOS.init({
-      duration: 720,
+      duration: 600,
       easing: 'ease-out-cubic',
-      offset: 75,
+      offset: 100,
       once: true,
       mirror: false,
       anchorPlacement: 'top-bottom'
     });
   } else {
-    // Keep all content visible when AOS is unavailable or motion is reduced.
     document.querySelectorAll('[data-aos]').forEach((element) => {
       element.removeAttribute('data-aos');
       element.removeAttribute('data-aos-delay');

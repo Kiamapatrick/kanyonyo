@@ -22,7 +22,6 @@
   .home-hero h1 { margin-bottom: 18px; font-size: clamp(2.4rem, min(4.2vw, 8.5vh), 3.5rem); line-height: 1.14; }
   .home-hero .eyebrow { margin-bottom: 14px; }
   .home-hero .hero-intro { margin-bottom: 22px; font-size: 1.02rem; line-height: 1.7; }
-  .home-hero .hero-footnote { margin-top: 28px; }
   /* Shrinks the artwork on short screens so it stays inside the first view. */
   .home-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
 }
@@ -41,15 +40,13 @@
   .about-hero .about-hero-copy h1 { margin-bottom: 18px; font-size: clamp(2.4rem, min(4.2vw, 8.5vh), 3.5rem); line-height: 1.14; }
   .about-hero .eyebrow { margin-bottom: 14px; }
   .about-hero .about-hero-intro { margin-bottom: 22px; font-size: 1.02rem; line-height: 1.7; }
-  .about-hero .about-hero-note { margin-top: 28px; }
   .about-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
 }
 
 /* How we work: a navy cover rises over the photo as the page scrolls */
 .work-cover-frame { position: relative; z-index: 1; overflow: hidden; }
-.work-cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 24px; background: #061E5D; transform: translateY(calc((1 - var(--cover, 1)) * 101%)); }
-.work-cover p { margin: 0; color: #fff; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.2; text-align: center; }
-.work-cover-mark { width: 72px; height: 14px; background: #F5B646; clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); }
+.work-cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; background: #061E5D; transform: translateY(calc((1 - var(--cover, 1)) * 101%)); }
+.work-cover p { margin: 0; color: #fff; font-family: var(--serif); font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.25; text-align: center; }
 
 /* Services hero */
 .services-hero { background: #fff; }
@@ -58,7 +55,6 @@
   .services-hero .services-hero-copy h1 { margin-bottom: 18px; font-size: clamp(2.2rem, min(3.8vw, 7.4vh), 3.25rem); line-height: 1.16; }
   .services-hero .eyebrow { margin-bottom: 14px; }
   .services-hero .services-hero-intro { margin-bottom: 22px; font-size: 1.02rem; line-height: 1.7; }
-  .services-hero .services-hero-note { margin-top: 28px; }
   .services-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
 }
 
@@ -69,7 +65,6 @@
   .industries-hero .industries-hero-copy h1 { margin-bottom: 18px; font-size: clamp(2.2rem, min(3.8vw, 7.4vh), 3.25rem); line-height: 1.16; }
   .industries-hero .eyebrow { margin-bottom: 14px; }
   .industries-hero .industries-lead { margin-bottom: 22px; font-size: 1.02rem; line-height: 1.7; }
-  .industries-hero .industries-hero-note { margin-top: 28px; }
   .industries-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
 }
 
@@ -90,7 +85,6 @@
   .clients-hero .clients-hero-copy h1 { margin-bottom: 18px; font-size: clamp(2.2rem, min(3.8vw, 7.4vh), 3.25rem); line-height: 1.16; }
   .clients-hero .eyebrow { margin-bottom: 14px; }
   .clients-hero .clients-hero-intro { margin-bottom: 22px; font-size: 1.02rem; line-height: 1.7; }
-  .clients-hero .clients-hero-note { margin-top: 28px; }
   .clients-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
 }
 

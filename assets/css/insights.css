@@ -169,7 +169,7 @@
 
 .belt-card--blog .belt-card__title a:hover {
     color: var(--navy-deep);
-    text-decoration-color: var(--yellow);
+    text-decoration-color: var(--navy);
 }
 
 .insights-foot {
