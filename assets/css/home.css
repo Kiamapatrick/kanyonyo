@@ -574,12 +574,20 @@ html.menu-open {
 
 /* Tablet / mobile breakpoint: switch to overlay menu */
 @media (max-width: 1024px) {
+  .nav-shell {
+    justify-content: space-between;
+  }
   .nav-pill-wrap,
   .nav-extra {
     display: none;
   }
   .menu-toggle {
     display: flex;
+    margin-left: auto;
+    margin-right: -10px;
+    padding: 10px;
+    min-width: 44px;
+    min-height: 44px;
   }
 }
 
