@@ -1,27 +1,63 @@
 /*main.js */
 (() => {
   const header = document.querySelector('.site-header');
+  const html = document.documentElement;
   const nav = header || document.querySelector('nav');
   const burger = document.getElementById('burger');
-  const menu = document.getElementById('primary-menu') || nav?.querySelector('.menu');
+  const overlay = document.getElementById('nav-overlay');
+  const overlayClose = document.getElementById('overlay-close');
+  const navLinks = document.querySelectorAll('.nav-pill a, .nav-blogs, .nav-overlay a');
 
-  if (nav && burger && menu) {
+  // --- Active navigation state: highlight the link matching the current route ---
+  (function setActiveLink() {
+    const path = location.pathname.replace(/\/+$/, '') || '/';
+    navLinks.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (!href) return;
+      try {
+        const linkPath = new URL(href, location.origin).pathname.replace(/\/+$/, '') || '/';
+        let active = linkPath === path;
+        if (!active && path === '/') {
+          active = href === 'index.html' || linkPath === '/index.html';
+        }
+        link.setAttribute('aria-current', active ? 'page' : 'false');
+      } catch (e) {
+        // ignore malformed hrefs
+      }
+    });
+  })();
+
+  if (header && burger) {
     const closeMenu = () => {
-      if (header) header.classList.remove('menu-open');
-      else nav.classList.remove('open');
+      header.classList.remove('menu-open');
+      html.classList.remove('menu-open');
       burger.setAttribute('aria-expanded', 'false');
+      if (overlay) overlay.setAttribute('aria-hidden', 'true');
+    };
+
+    const openMenu = () => {
+      header.classList.add('menu-open');
+      html.classList.add('menu-open');
+      burger.setAttribute('aria-expanded', 'true');
+      if (overlay) overlay.setAttribute('aria-hidden', 'false');
     };
 
     burger.addEventListener('click', () => {
       const isOpen = burger.getAttribute('aria-expanded') === 'true';
-      if (header) header.classList.toggle('menu-open', !isOpen);
-      else nav.classList.toggle('open', !isOpen);
-      burger.setAttribute('aria-expanded', String(!isOpen));
+      if (isOpen) closeMenu(); else openMenu();
     });
 
-    menu.querySelectorAll('a').forEach((link) => {
+    navLinks.forEach((link) => {
       link.addEventListener('click', closeMenu);
     });
+
+    if (overlayClose) overlayClose.addEventListener('click', closeMenu);
+
+    if (overlay) {
+      overlay.addEventListener('click', (event) => {
+        if (event.target === overlay) closeMenu();
+      });
+    }
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeMenu();

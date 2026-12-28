@@ -23,25 +23,55 @@
 
   <header class="site-header">
     <nav class="nav-shell" aria-label="Main navigation">
-      <a class="brand" href="index.html" aria-label="Kanyonyo & Associates CPA home">
-        <img src="assets/img/logo.png" alt="Kanyonyo & Associates CPA">
-      </a>
-
-      <button class="menu-toggle" id="burger" type="button" aria-expanded="false" aria-controls="primary-menu">
-        <span class="menu-toggle-lines" aria-hidden="true"><i></i><i></i></span>
-        <span class="menu-toggle-label">Menu</span>
-      </button>
-
-      <div class="nav-menu" id="primary-menu">
-        <a href="index.html">Home</a>
-        <a href="about.html" aria-current="page">About Us</a>
-        <a href="services.html">Services</a>
-        <a href="industries.html">Industries</a>
-        <a href="clients.html">Our Clients</a>
-        <a class="nav-mobile-contact" href="contact.html">Contact Us</a>
+      <div class="nav-brand">
+        <a class="brand" href="index.html" aria-label="Kanyonyo & Associates CPA home">
+          <img src="assets/img/logo.png" alt="Kanyonyo & Associates CPA">
+        </a>
       </div>
 
-      <a class="button button-small nav-contact" href="contact.html">Contact us <span aria-hidden="true">↗</span></a>
+      <div class="nav-pill-wrap">
+        <ul class="nav-pill" id="primary-menu" role="navigation" aria-label="Primary navigation">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="clients.html">Our Clients</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-extra">
+        <a class="nav-blogs" href="blog.html">Blogs &amp; Insights</a>
+      </div>
+
+      <button class="menu-toggle" id="burger" type="button" aria-expanded="false" aria-controls="nav-overlay" aria-label="Open navigation menu">
+        <span class="menu-toggle-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+
+      <div class="nav-overlay" id="nav-overlay" aria-hidden="true">
+        <div class="overlay-inner">
+          <div class="overlay-head">
+            <div class="overlay-brand">
+              <a class="brand" href="index.html" aria-label="Kanyonyo & Associates CPA home">
+                <img src="assets/img/logo.png" alt="Kanyonyo & Associates CPA">
+              </a>
+            </div>
+            <button class="overlay-close" id="overlay-close" aria-label="Close navigation menu">
+              <span aria-hidden="true">×</span>
+              <span class="visually-hidden">Close menu</span>
+            </button>
+          </div>
+          <ul class="overlay-menu" role="navigation" aria-label="Mobile navigation">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" aria-current="page">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="clients.html">Our Clients</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li class="overlay-blogs"><a class="overlay-blogs-link" href="blog.html">Blogs &amp; Insights</a></li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
