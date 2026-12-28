@@ -43,7 +43,7 @@
   display: flex; align-items: center; gap: 10px; margin-top: 52px;
   color: #74808c; font-size: .72rem; font-weight: 600; letter-spacing: .06em;
 }
-.clients-hero-note > span { width: 28px; height: 1px; background: var(--gold); }
+.clients-hero-note > .clients-note-rule { width: 28px; height: 1px; background: var(--gold); }
 .clients-hero-note b { color: var(--gold); }
 .clients-hero-visual {
   position: relative; min-height: 490px;

@@ -82,3 +82,14 @@
 .sector-icon path { stroke-dasharray: 1 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1); }
 .sector-icon .gold { stroke: #FFB41C; stroke-width: 2.5; transition-delay: .7s; }
 .sector-icon.is-waiting path { stroke-dashoffset: 1; opacity: 0; transition: none; }
+
+/* Clients hero */
+.clients-hero { background: #fff; }
+@media (min-width: 821px) {
+  .clients-hero .clients-hero-inner { min-height: 0; gap: clamp(32px, 4vw, 72px); padding-block: 32px 40px; }
+  .clients-hero .clients-hero-copy h1 { margin-bottom: 18px; font-size: clamp(2.2rem, min(3.8vw, 7.4vh), 3.25rem); line-height: 1.16; }
+  .clients-hero .eyebrow { margin-bottom: 14px; }
+  .clients-hero .clients-hero-intro { margin-bottom: 22px; font-size: 1.02rem; line-height: 1.7; }
+  .clients-hero .clients-hero-note { margin-top: 28px; }
+  .clients-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
+}
