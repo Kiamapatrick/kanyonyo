@@ -1,0 +1,193 @@
+/* 404 page: matches the shared design system in home.css with the
+   Kanyonyo brand palette (#061E5D navy, #FFB41C gold, #F4F5F7 paper). */
+:root {
+  --navy: #061E5D;
+  --navy-deep: #04102d;
+  --gold: #FFB41C;
+  --gold-light: #fde06a;
+  --ink: #1B1F27;
+  --muted: #555f6e;
+  --line: #d9dee7;
+  --paper: #F4F5F7;
+  --white: #ffffff;
+}
+
+.error-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #fff 0%, #fff 60%, var(--paper) 60%, var(--paper) 100%);
+}
+
+.error-hero-inner {
+  display: grid;
+  min-height: 540px;
+  grid-template-columns: 1.08fr .92fr;
+  align-items: center;
+  gap: clamp(48px, 7vw, 96px);
+  padding-block: 82px 92px;
+}
+
+.error-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.error-copy h1 {
+  max-width: 600px;
+  margin-bottom: 20px;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1.18;
+}
+
+.error-intro {
+  max-width: 540px;
+  margin-bottom: 32px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.8;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.error-panel {
+  position: relative;
+  z-index: 2;
+  padding: 40px 42px 36px;
+  border-top: 3px solid var(--navy);
+  background: var(--white);
+  box-shadow: 0 12px 34px rgba(6, 30, 93, .08);
+}
+
+.error-code {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 6.5vw, 5.25rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.error-code-rule {
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-bottom: 22px;
+  background: var(--gold);
+}
+
+.error-panel-label {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.error-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.error-links li {
+  border-bottom: 1px solid var(--line);
+}
+
+.error-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 10px 13px 0;
+  color: var(--navy);
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.error-links li:nth-child(odd) a {
+  padding-right: 18px;
+}
+
+.error-links li:nth-child(even) a {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.error-links a span {
+  color: var(--gold);
+  transition: transform .2s ease;
+}
+
+.error-links a:hover,
+.error-links a:focus-visible {
+  color: var(--navy-deep);
+}
+
+.error-links a:hover span {
+  transform: translateX(3px);
+}
+
+.error-hero-rule {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--gold) 0 16%, transparent 16% 100%);
+}
+
+@media (max-width: 820px) {
+  .error-hero {
+    background: var(--white);
+  }
+
+  .error-hero-inner {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-block: 60px 68px;
+  }
+
+  .error-panel {
+    padding: 32px 26px 28px;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .error-hero-inner {
+    padding-block: 48px 56px;
+  }
+
+  .error-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .error-links {
+    grid-template-columns: 1fr;
+  }
+
+  .error-links li:nth-child(odd) a,
+  .error-links li:nth-child(even) a {
+    padding: 13px 0;
+    border-left: 0;
+  }
+}
