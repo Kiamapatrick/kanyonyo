@@ -2,9 +2,9 @@
 
 Static marketing website for an accounting, tax and advisory practice in Kikuyu Town, Kenya.
 
-- **Stack:** plain HTML, CSS and JavaScript, plus `contact.php` for the form. No build step, no framework.
+- **Stack:** plain HTML, CSS and JavaScript only. No build step, no framework, no PHP.
 - **Pages:** Home (`index.html`), About Us, Services, Industries, Our Clients, Contact Us, plus `404.html`.
-- **Deploy target:** cPanel or any host with PHP. Upload everything to `public_html`, including `.htaccess`.
+- **Deploy:** upload the contents of this folder to your web host's public folder (e.g. `public_html`), including `.htaccess`. Works on any static host.
 - **Live domain:** https://kanyonyo-cpa.co.ke/
 
 ## Pages
@@ -16,20 +16,16 @@ Static marketing website for an accounting, tax and advisory practice in Kikuyu 
 | `services.html` | Services — tax, accounting and advisory with detail items |
 | `industries.html` | Industries served |
 | `clients.html` | Our clients |
-| `contact.html` | Contact — form posting to `contact.php`, phone, email, office, hours, map link |
+| `contact.html` | Contact — phone, email, office, hours and map link (no form) |
 | `404.html` | Missing-page fallback, wired by `.htaccess` |
 
 `assets/` holds `style.css`, `main.js`, `logo.png` and `favicon.png`.
 
 Navigation and the footer are repeated in every HTML file, so edit all of them together.
 
-## Deploy (cPanel or any PHP host)
+## Contact
 
-1. Upload the contents of this folder to `public_html`, including `.htaccess`.
-2. In `contact.php`, set `TO` and `FROM`. `FROM` must be a mailbox on the domain; create it on the host.
-3. Send a test message and check the spam folder. If mail does not arrive, switch to SMTP.
-
-A host without PHP cannot run the form; point the form `action` at a form service that returns `{"ok": true}`.
+`contact.html` lists phone, email, office and hours only. There is no form or form handler. If you want a form later, point its `action` at a form service that returns `{"ok": true}`.
 
 ## Add a photo
 
@@ -45,7 +41,3 @@ Photo boxes are placeholders until real images are supplied. Put the image in `a
 - Confirm each named client may be named publicly.
 - Replace the photo boxes with real images.
 - The "30+ years" line is left out until confirmed.
-
-## Contact form (`contact.php`)
-
-Posts JSON (`{"ok": true}` / `{"ok": false}`). Fields: `n` (name), `e` (email), `s` (subject), `m` (message). A hidden `website` spam trap discards bot submissions silently.
