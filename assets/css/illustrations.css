@@ -93,3 +93,13 @@
   .clients-hero .clients-hero-note { margin-top: 28px; }
   .clients-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
 }
+
+/* Contact hero */
+.contact-hero { background: #fff; }
+@media (min-width: 821px) {
+  .contact-hero .contact-hero-inner { min-height: 0; gap: clamp(32px, 4vw, 72px); padding-block: 32px 40px; }
+  .contact-hero .contact-hero-copy h1 { margin-bottom: 18px; font-size: clamp(2.2rem, min(3.8vw, 7.4vh), 3.25rem); line-height: 1.16; }
+  .contact-hero .eyebrow { margin-bottom: 14px; }
+  .contact-hero .contact-lead { margin-bottom: 22px; font-size: 1.02rem; line-height: 1.7; }
+  .contact-hero .hero-brand { max-width: clamp(360px, calc((100vh - 232px) * 1.1538), 580px); }
+}
