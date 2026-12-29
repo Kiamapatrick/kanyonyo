@@ -603,6 +603,10 @@ html.menu-open {
   border-bottom: 1px solid var(--line);
 }
 
+/* Pause the hero animation while the preloader covers the page */
+html.kpl-on .home-hero, html.kpl-on .home-hero *,
+html.kpl-on .home-hero *::before, html.kpl-on .home-hero *::after { animation-play-state: paused !important; }
+
 .hero-inner {
   display: grid;
   min-height: 650px;
@@ -1868,9 +1872,17 @@ html.has-aos [data-aos].aos-animate {
 
 /* Section-level micro-interactions */
 .service-row {
+  position: relative;
   padding-inline: 8px;
   margin-inline: -8px;
+  cursor: pointer;
   transition: background-color .24s ease, border-color .24s ease;
+}
+
+.service-row > a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
 }
 
 .service-row:hover {
@@ -1878,10 +1890,17 @@ html.has-aos [data-aos].aos-animate {
   border-bottom-color: rgba(6, 30, 93, .22);
 }
 
+.service-row:hover > a {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+
 .service-row > a svg {
   transition: transform .24s cubic-bezier(.22, 1, .36, 1);
 }
 
+.service-row:hover > a svg,
 .service-row > a:hover svg {
   transform: translate(1px, -1px);
 }

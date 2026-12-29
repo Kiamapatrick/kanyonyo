@@ -1,0 +1,19 @@
+/* KPL:CSS start */
+#kpl{display:none}
+html.kpl-on #kpl{display:grid;place-content:center;justify-items:center;position:fixed;inset:0;z-index:9999;background:#fff;
+  animation:kpl-failsafe 0s linear 4s forwards;transition:opacity .35s ease}
+html.kpl-on.kpl-leaving #kpl{opacity:0;pointer-events:none}
+.kpl-mark{width:min(280px,66vw)}
+.kpl-logo{display:block;width:100%;height:auto;clip-path:inset(0 100% 0 0);
+  animation:kpl-wipe .55s cubic-bezier(.65,0,.35,1) .2s forwards}
+.kpl-rule{display:block;height:2px;margin-top:18px;background:#FFB41C;transform:scaleX(0);transform-origin:left;
+  animation:kpl-rule .8s cubic-bezier(.65,0,.35,1) .3s forwards}
+@keyframes kpl-wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes kpl-rule{to{transform:scaleX(1)}}
+@keyframes kpl-failsafe{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){
+  .kpl-logo{animation:kpl-show 0s .2s forwards}
+  .kpl-rule{animation:kpl-show 0s .2s forwards;transform:none;opacity:0}
+  @keyframes kpl-show{to{clip-path:inset(0);opacity:1}}
+}
+/* KPL:CSS end */

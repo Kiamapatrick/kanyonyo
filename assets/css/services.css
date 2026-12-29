@@ -31,7 +31,7 @@
 .service-source-link { display: inline-block; margin-top: 12px; color: var(--navy); font-size: .84rem; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(6,30,93,.28); text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
 .service-source-link:hover { color: var(--navy-deep); text-decoration-color: var(--navy); }
 
-.audit-management-section { background: var(--navy); color: rgba(255,255,255,.78); }
+.audit-management-section { background: var(--navy); color: rgba(255,255,255,.78); scroll-margin-top: 100px; }
 .audit-management-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(55px, 8vw, 110px); padding-block: 96px; }
 .audit-management-heading h2 { max-width: 460px; color: var(--white); }
 .audit-management-heading > p:last-child { max-width: 410px; color: rgba(255,255,255,.72); font-size: .94rem; line-height: 1.75; }

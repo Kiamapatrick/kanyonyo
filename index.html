@@ -31,9 +31,17 @@
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/insights.css">
   <link rel="stylesheet" href="assets/css/illustrations.css">
+  <link rel="stylesheet" href="assets/css/preloader.css">
+  <script src="assets/js/preloader.js"></script>
 </head>
 
 <body class="home-page">
+  <div id="kpl" aria-hidden="true">
+    <div class="kpl-mark">
+      <img class="kpl-logo" src="assets/img/logo.png" alt="" width="520" height="206">
+      <span class="kpl-rule"></span>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -110,10 +118,11 @@
           <div class="hero-brand-stage">
             <picture>
               <source srcset="assets/illustrations/hero-brand-static.svg" media="(prefers-reduced-motion: reduce)">
-              <img class="hero-brand-art" src="assets/illustrations/hero-brand.svg" alt="" width="600" height="520">
+              <img class="hero-brand-art" src="assets/illustrations/hero-brand.svg" alt="" width="600" height="520"
+                data-kpl-wait>
             </picture>
             <img class="hero-brand-logo" src="assets/img/logo.png" alt="Kanyonyo &amp; Associates CPA logo" width="520"
-              height="206">
+              height="206" data-kpl-wait>
           </div>
           <figcaption>
             <span class="caption-kicker">Accounting, Tax &amp; Advisory</span>
@@ -197,7 +206,7 @@
             </div>
             <p>Tax advice, planning, preparation and filing, with guidance on understanding and meeting applicable tax
               and regulatory obligations.</p>
-            <a href="services.html" aria-label="Learn more about tax advisory and compliance"><svg width="12"
+            <a href="services.html#tax-services" aria-label="Learn more about tax advisory and compliance"><svg width="12"
                 height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" />
               </svg></a>
@@ -208,7 +217,7 @@
             </div>
             <p>Bookkeeping, financial record management and payroll reviews to support accurate records, clear reporting
               and statutory compliance.</p>
-            <a href="services.html" aria-label="Learn more about accounting and payroll"><svg width="12" height="12"
+            <a href="services.html#accounting-services" aria-label="Learn more about accounting and payroll"><svg width="12" height="12"
                 viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" />
               </svg></a>
@@ -219,7 +228,7 @@
             </div>
             <p>Financial audit and review services that help organisations assess financial information and strengthen
               accountability.</p>
-            <a href="services.html" aria-label="Learn more about audit and financial review"><svg width="12" height="12"
+            <a href="services.html#audit-management" aria-label="Learn more about audit and financial review"><svg width="12" height="12"
                 viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" />
               </svg></a>
@@ -230,7 +239,7 @@
             </div>
             <p>Financial analysis and consulting, together with import and export reviews and advance-ruling support for
               cross-border transactions.</p>
-            <a href="services.html" aria-label="Learn more about business and trade advisory"><svg width="12"
+            <a href="services.html#advisory-services" aria-label="Learn more about business and trade advisory"><svg width="12"
                 height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" />
               </svg></a>
@@ -399,6 +408,22 @@
   <script defer src="https://www.apsis.co.ke/js/blog-feed.js"></script>
   <script defer src="assets/js/insights.js"></script>
   <script defer src="assets/js/belts.js"></script>
+  <script>
+/* Restart the hero SVG animation once the preloader leaves. The hero brand mark is a CSS-animated SVG;
+   it is paused while kpl-on is set, so re-load it on kpl:done so visitors see the draw from the start.
+   If the page is already kpl-done (repeat visit), start it at once. */
+(function () {
+  var started = false;
+  function startHero() {
+    if (started) return;
+    started = true;
+    var art = document.querySelector('.hero-brand-art');
+    if (art && art.src) art.src = art.src;
+  }
+  if (document.documentElement.classList.contains('kpl-done')) startHero();
+  else document.addEventListener('kpl:done', startHero, { once: true });
+})();
+</script>
 </body>
 
 </html>
