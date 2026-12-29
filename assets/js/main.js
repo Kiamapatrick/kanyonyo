@@ -347,3 +347,25 @@
   window.addEventListener('resize', queue);
   update();
 })();
+
+/* Reveal layered K-style photo frames when they scroll into view (desktop + mobile). */
+(() => {
+  const frames = document.querySelectorAll('[data-k-reveal]');
+  if (!frames.length) return;
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    frames.forEach((frame) => frame.classList.add('is-revealed'));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove('is-waiting');
+      entry.target.classList.add('is-revealed');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -30px 0px' });
+  frames.forEach((frame) => {
+    frame.classList.add('is-waiting');
+    observer.observe(frame);
+  });
+})();

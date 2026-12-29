@@ -45,8 +45,174 @@
 
 /* How we work: a navy cover rises over the photo as the page scrolls */
 .work-cover-frame { position: relative; z-index: 1; overflow: hidden; }
-.work-cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; background: #061E5D; transform: translateY(calc((1 - var(--cover, 1)) * 101%)); }
+.work-cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px 24px 24px 20%; background: #061E5D; transform: translateY(calc((1 - var(--cover, 1)) * 101%)); }
 .work-cover p { margin: 0; color: #fff; font-family: var(--serif); font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.25; text-align: center; }
+
+/* K-style layered photo frames for assets/img/ photographs (SVGs remain untouched) */
+.k-frame {
+  --k-ease: cubic-bezier(.22, 1, .36, 1);
+  --k-delay: 0s;
+  --k-paper: #F8F7F3;
+  --k-yellow: #F5B646;
+  --k-navy: #061E5D;
+  position: relative;
+  display: block;
+}
+.k-sheet-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.k-sheet {
+  position: absolute;
+  inset: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .22' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
+    var(--k-paper);
+}
+.k-accent {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--k-yellow);
+  pointer-events: none;
+}
+.k-photo {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--k-navy);
+}
+.k-photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s var(--k-ease);
+}
+.k-frame:hover .k-photo > img {
+  transform: scale(1.022);
+}
+
+/* Variant A: K-chevron (slanted left edge, echoing the index.html hero) */
+.k-frame--chevron {
+  margin-left: 20px;
+}
+.about-working-image .media-caption,
+.industry-support-image .media-caption {
+  margin-left: 20px;
+}
+.k-frame--chevron .k-sheet-wrap {
+  filter: drop-shadow(-5px 7px 14px rgba(6, 30, 93, .13));
+}
+.k-frame--chevron .k-sheet,
+.k-frame--chevron .k-photo {
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 13% 100%, 0 68%);
+}
+.k-frame--chevron .k-sheet {
+  translate: -20px 0;
+}
+.k-frame--chevron .k-accent {
+  translate: -10px 0;
+  clip-path: polygon(22% 0, calc(22% + 22px) 0, 22px 68%, 0 68%);
+}
+
+/* Variant B: K-notch (right-side V notch, echoing the index.html about photo) */
+.k-frame--notch {
+  margin-right: 20px;
+}
+.k-frame--notch .k-sheet-wrap {
+  filter: drop-shadow(5px 7px 14px rgba(6, 30, 93, .13));
+}
+.k-frame--notch .k-sheet,
+.k-frame--notch .k-photo {
+  clip-path: polygon(0 0, 100% 0, 74% 50%, 100% 100%, 0 100%);
+}
+.k-frame--notch .k-sheet {
+  translate: 20px 0;
+}
+.k-frame--notch .k-accent {
+  translate: 11px 0;
+  clip-path: polygon(calc(100% - 22px) 0, 100% 0, 74% 50%, calc(74% - 22px) 50%);
+}
+
+/* Scroll-triggered K-reveal animations (desktop + mobile) */
+.k-frame--chevron.is-waiting .k-sheet,
+.k-frame--chevron.is-waiting .k-photo {
+  clip-path: polygon(0 68%, 0 68%, 0 68%, 0 68%, 0 68%);
+}
+.k-frame--chevron.is-waiting .k-accent {
+  clip-path: polygon(0 68%, 0 68%, 0 68%, 0 68%);
+}
+.k-frame--notch.is-waiting .k-sheet,
+.k-frame--notch.is-waiting .k-photo {
+  clip-path: polygon(0 0, 0 0, 0 50%, 0 100%, 0 100%);
+}
+.k-frame--notch.is-waiting .k-accent {
+  clip-path: polygon(calc(100% - 22px) 0, 100% 0, 100% 0, calc(100% - 22px) 0);
+}
+.k-frame.is-waiting .k-photo > img {
+  transform: scale(1.1);
+}
+
+.k-frame--chevron.is-revealed .k-sheet {
+  animation: k-open-chevron 1s var(--k-ease) var(--k-delay) backwards;
+}
+.k-frame--chevron.is-revealed .k-accent {
+  animation: k-open-chevron-accent 1.05s var(--k-ease) calc(var(--k-delay) + .09s) backwards;
+}
+.k-frame--chevron.is-revealed .k-photo {
+  animation: k-open-chevron 1.2s var(--k-ease) calc(var(--k-delay) + .18s) backwards;
+}
+.k-frame--notch.is-revealed .k-sheet {
+  animation: k-open-notch 1s var(--k-ease) var(--k-delay) backwards;
+}
+.k-frame--notch.is-revealed .k-accent {
+  animation: k-open-notch-accent 1.05s var(--k-ease) calc(var(--k-delay) + .1s) backwards;
+}
+.k-frame--notch.is-revealed .k-photo {
+  animation: k-open-notch 1.2s var(--k-ease) calc(var(--k-delay) + .18s) backwards;
+}
+.k-frame.is-revealed .k-photo > img {
+  animation: k-zoom 1.8s var(--k-ease) calc(var(--k-delay) + .18s) backwards;
+}
+
+@keyframes k-open-chevron {
+  from { clip-path: polygon(0 68%, 0 68%, 0 68%, 0 68%, 0 68%); }
+}
+@keyframes k-open-chevron-accent {
+  from { clip-path: polygon(0 68%, 0 68%, 0 68%, 0 68%); }
+}
+@keyframes k-open-notch {
+  from { clip-path: polygon(0 0, 0 0, 0 50%, 0 100%, 0 100%); }
+}
+@keyframes k-open-notch-accent {
+  from { clip-path: polygon(calc(100% - 22px) 0, 100% 0, 100% 0, calc(100% - 22px) 0); }
+}
+@keyframes k-zoom {
+  from { transform: scale(1.1); }
+}
+
+@media (max-width: 599px) {
+  .k-frame--chevron { margin-left: 12px; }
+  .about-working-image .media-caption,
+  .industry-support-image .media-caption { margin-left: 12px; }
+  .k-frame--chevron .k-sheet { translate: -12px 0; }
+  .k-frame--chevron .k-accent { translate: -6px 0; }
+  .k-frame--notch { margin-right: 12px; }
+  .k-frame--notch .k-sheet { translate: 12px 0; }
+  .k-frame--notch .k-accent { translate: 6px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-frame .k-sheet,
+  .k-frame .k-accent,
+  .k-frame .k-photo,
+  .k-frame .k-photo > img { animation: none !important; transition: none !important; }
+  .k-frame:hover .k-photo > img { transform: none; }
+}
 
 /* Services hero */
 .services-hero { background: #fff; }

@@ -15,11 +15,12 @@
 .industry-overview-copy > p:not(.eyebrow) { max-width: 580px; color: var(--muted); font-size: .96rem; line-height: 1.8; }
 .industry-overview-copy .underlined-link { margin-top: 10px; }
 
-.industry-image-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-.industry-image-main,
-.industry-image-secondary { margin: 0; }
+.industry-image-stack { display: flex; flex-direction: column; gap: 30px; overflow-x: clip; }
+.industry-image-main { width: 88%; margin: 0; }
+.industry-image-secondary { width: 84%; margin: 0 0 0 auto; }
 .industry-image-main img,
-.industry-image-secondary img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.industry-image-secondary img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.industry-image-secondary .media-caption { margin-left: 20px; }
 
 .sector-section { padding-block: 96px 104px; background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); scroll-margin-top: 96px; }
 .sector-heading { display: grid; grid-template-columns: 1.2fr .8fr; align-items: end; gap: 64px; margin-bottom: 48px; }
@@ -64,7 +65,9 @@
   .industry-intro-inner { grid-template-columns: 1fr; gap: 12px; padding-block: 28px; }
   .industry-overview, .industry-support { grid-template-columns: 1fr; gap: 42px; padding-block: 74px; }
   .industry-overview-copy, .industry-support-copy { max-width: 690px; }
-  .industry-image-stack { max-width: 640px; width: 100%; }
+  .industry-image-stack { max-width: 640px; width: 100%; gap: 26px; }
+  .industry-image-main { width: 92%; }
+  .industry-image-secondary { width: 88%; }
   .sector-section { padding-block: 74px; }
   .sector-heading { grid-template-columns: 1fr; gap: 18px; margin-bottom: 34px; }
   .sector-heading > p { max-width: 650px; }
@@ -78,7 +81,10 @@
   .industries-hero-inner { gap: 30px; padding-block: 44px 44px; }
   .industries-lead { font-size: .98rem; }
   .industry-overview, .industry-support { gap: 32px; padding-block: 58px; }
-  .industry-image-stack { grid-template-columns: 1fr; gap: 22px; }
+  .industry-image-stack { gap: 24px; }
+  .industry-image-main { width: 96%; }
+  .industry-image-secondary { width: 96%; }
+  .industry-image-secondary .media-caption { margin-left: 12px; }
   .sector-section { padding-block: 58px; }
   .sector-heading { margin-bottom: 26px; }
   .sector-grid { grid-template-columns: 1fr; }
