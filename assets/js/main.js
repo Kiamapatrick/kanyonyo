@@ -12,13 +12,17 @@
 
   // --- Active navigation state: highlight the link matching the current route ---
   (function setActiveLink() {
-    const currentFile = (() => {
+    const normalizeRoute = (pathname) => {
+      const trimmed = pathname.replace(/\/+$/, '');
+      const file = trimmed.split('/').pop() || 'index.html';
+      return file.replace(/\.html?$/i, '').toLowerCase() || 'index';
+    };
+
+    const currentRoute = (() => {
       try {
-        const pathname = new URL(location.href).pathname;
-        const file = pathname.split('/').pop();
-        return file || 'index.html';
+        return normalizeRoute(new URL(location.href).pathname);
       } catch (e) {
-        return 'index.html';
+        return 'index';
       }
     })();
 
@@ -27,12 +31,15 @@
       if (!href) return;
       try {
         const url = new URL(href, location.href);
-        if (url.origin !== location.origin) {
+        const sameSite = url.protocol === 'file:'
+          ? location.protocol === 'file:'
+          : url.origin === location.origin;
+        if (!sameSite) {
           link.removeAttribute('aria-current');
           return;
         }
-        const linkFile = url.pathname.split('/').pop() || 'index.html';
-        if (linkFile === currentFile) {
+        const linkRoute = normalizeRoute(url.pathname);
+        if (linkRoute === currentRoute) {
           link.setAttribute('aria-current', 'page');
         } else {
           link.removeAttribute('aria-current');
@@ -82,11 +89,18 @@
       };
       const onResizeIndicator = () => window.requestAnimationFrame(syncActive);
       window.addEventListener('resize', onResizeIndicator, { passive: true });
+      window.addEventListener('load', onResizeIndicator, { once: true });
       if (desktopMQ.addEventListener) {
         desktopMQ.addEventListener('change', onResizeIndicator);
       }
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(syncActive);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(onResizeIndicator).observe(navPill);
+      }
+      if (document.fonts) {
+        if (document.fonts.ready) document.fonts.ready.then(syncActive);
+        if (document.fonts.addEventListener) {
+          document.fonts.addEventListener('loadingdone', onResizeIndicator);
+        }
       }
       window.requestAnimationFrame(syncActive);
     }
