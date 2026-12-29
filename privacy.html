@@ -20,11 +20,7 @@
   <meta name="twitter:image" content="https://kanyonyo-cpa.co.ke/assets/img/og-image.png">
   <link rel="canonical" href="https://kanyonyo-cpa.co.ke/privacy.html">
   <link rel="icon" href="assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
-    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/cookie.css">
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/privacy.css">
   <link rel="stylesheet" href="assets/css/preloader.css">
@@ -115,8 +111,9 @@
         <ul>
           <li><a href="#information-collected">Information we collect</a></li>
           <li><a href="#how-we-use">How we use information</a></li>
-          <li><a href="#third-party">Form processing &amp; external links</a></li>
-          <li><a href="#retention">Keeping information secure</a></li>
+          <li><a href="#third-party">Form processing &amp; external resources</a></li>
+          <li><a href="#cookies">Cookies &amp; similar technologies</a></li>
+          <li><a href="#retention">Data retention</a></li>
           <li><a href="#your-rights">Your rights</a></li>
           <li><a href="#contact-privacy">Contact us</a></li>
         </ul>
@@ -145,19 +142,45 @@
         </section>
 
         <section id="third-party">
-          <h2>Form processing &amp; external links</h2>
-          <p>Enquiries submitted through the contact form on <a href="contact.html">Contact Us</a> are processed and delivered to our inbox via Web3Forms, a third-party form-handling service.</p>
+          <h2>Form processing &amp; external resources</h2>
+          <p>Enquiries submitted through the contact form on <a href="contact.html">Contact Us</a> are processed and delivered to our inbox via Web3Forms, a third-party form-handling service. Web3Forms receives the name, email, phone (optional), enquiry area and message you submit.</p>
+          <p>This website may load the following optional third-party resources, depending on your cookie consent:</p>
+          <ul>
+            <li><strong>Google Fonts</strong> (fonts.googleapis.com) — serves the site's typography. Your browser may send technical data (such as IP address) to Google when fonts are requested.</li>
+            <li><strong>AOS</strong> (unpkg.com) — scroll animation library loaded from a third-party CDN.</li>
+            <li><strong>Google Maps</strong> (google.com/maps) — embedded office location map on the Contact page. Loaded only when you consent to external resources.</li>
+            <li><strong>Apsis blog feed</strong> (apsis.co.ke) — loads recent articles on the home page from the affiliated content site.</li>
+          </ul>
           <p>This website may also link to external websites (such as Google Maps, Kenya Revenue Authority guidance, or partner articles). We are not responsible for the privacy practices of external sites.</p>
         </section>
 
+        <section id="cookies">
+          <h2>Cookies &amp; similar technologies</h2>
+          <p>We use a cookie consent banner to manage your preferences for optional resources:</p>
+          <ul>
+            <li><strong>Essential</strong> — required for the site to function (navigation, form submission, security). These cannot be disabled.</li>
+            <li><strong>Functional</strong> — Google Fonts and AOS animations. Loaded only with your consent.</li>
+            <li><strong>External</strong> — Google Maps, external content feeds and third-party preconnects. Loaded only with your consent.</li>
+          </ul>
+          <p>You can change your preferences at any time using the cookie banner controls or by clearing your browser cookies. Declining optional resources may mean some features (such as the embedded map or animated transitions) do not load.</p>
+        </section>
+
         <section id="retention">
-          <h2>Keeping information secure</h2>
-          <p>We take reasonable steps to keep correspondence and enquiry records secure and restrict access to those who need the information to respond to you. Please avoid sending highly sensitive financial documents, passwords, or national ID copies through the general website enquiry form.</p>
+          <h2>Data retention</h2>
+          <p>Enquiry submissions are retained only as long as needed to respond to your request and for legitimate record-keeping purposes. Correspondence is reviewed periodically and deleted when no longer required for business or legal reasons. You may ask us to delete your correspondence at any time by contacting us below.</p>
         </section>
 
         <section id="your-rights">
-          <h2>Your rights</h2>
-          <p>You may ask us to confirm what personal information we hold about you from your enquiries, request corrections to inaccurate details, or ask that we delete correspondence that is no longer required for legitimate business or legal purposes.</p>
+          <h2>Your rights under the Data Protection Act, 2019 (Kenya)</h2>
+          <p>You may:</p>
+          <ul>
+            <li>Request confirmation of what personal information we hold about you from your enquiries.</li>
+            <li>Request correction of inaccurate details.</li>
+            <li>Ask that we delete correspondence that is no longer required for legitimate business or legal purposes.</li>
+            <li>Object to processing of your personal information.</li>
+            <li>Withdraw consent for optional resources at any time via the cookie banner.</li>
+          </ul>
+          <p>To exercise any of these rights, contact us using the details below.</p>
         </section>
 
         <section id="contact-privacy">
@@ -202,6 +225,26 @@
     </div>
   </footer>
 
+  <div id="cookie-banner">
+    <div class="cookie-inner">
+      <p class="cookie-summary">We use essential cookies to run the site. With your consent, we also load optional third-party resources such as Google Fonts, Google Maps and external content feeds. You can accept all, decline optional resources, or customise your choices below.</p>
+      <div class="cookie-actions">
+        <button class="cookie-btn cookie-btn--primary">Accept all</button>
+        <button class="cookie-btn cookie-btn--secondary">Decline optional</button>
+        <button class="cookie-btn cookie-btn--outline">Customise</button>
+      </div>
+      <details class="cookie-details">
+        <summary>Manage optional resources</summary>
+        <ul>
+          <li><strong>Functional</strong> — Google Fonts (site typography) and AOS (scroll animations).</li>
+          <li><strong>External</strong> — Google Maps (office location), external blog feed and preconnects to third-party domains.</li>
+        </ul>
+        <p style="margin-top:8px;font-size:0.82rem;opacity:0.8">Read our <a href="privacy.html" style="color:#F5B646;text-decoration:underline">Privacy Policy</a> for full details on how we handle your information.</p>
+      </details>
+    </div>
+  </div>
+  <script src="assets/js/cookie-consent.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 

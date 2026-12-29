@@ -22,8 +22,8 @@ Static marketing website for an accounting, tax and advisory practice in Westlan
 
 ## Assets
 
-- `assets/css/` — `home.css` (shared design tokens, navigation, footer and home layout) plus per-page stylesheets (`about.css`, `services.css`, `industries.css`, `clients.css`, `contact.css`, `privacy.css`, `404.css`, `insights.css`, `illustrations.css`).
-- `assets/js/` — `main.js` (navigation, active state, AOS setup, Web3Forms handler), `insights.js`, and `belts.js`.
+- `assets/css/` — `home.css` (shared design tokens, navigation, footer and home layout) plus per-page stylesheets (`about.css`, `services.css`, `industries.css`, `clients.css`, `contact.css`, `privacy.css`, `404.css`, `insights.css`, `illustrations.css`, `cookie.css`).
+- `assets/js/` — `main.js` (navigation, active state, AOS setup, Web3Forms handler), `insights.js`, `belts.js`, and `cookie-consent.js` (cookie consent banner and conditional third-party resource loading).
 - `assets/img/` — `logo.png`, `favicon.png`, and `og-image.png` (1200×630 social preview card).
 - `assets/illustrations/` — animated and static SVG illustrations matching the `#061E5D` navy and `#F5B646` yellow brand palette.
 
@@ -31,7 +31,13 @@ Navigation and the footer are repeated in each HTML file, so edit all of them to
 
 ## Contact form
 
-`contact.html` submits asynchronously to [Web3Forms](https://web3forms.com/) (`https://api.web3forms.com/submit`). The form includes a `botcheck` honeypot, accessible status messages, and a fallback phone/email prompt if a submission fails.
+`contact.html` submits asynchronously to [Web3Forms](https://web3forms.com/) (`https://api.web3forms.com/submit`). The form includes a `botcheck` honeypot, a required privacy consent checkbox, accessible status messages, and a fallback phone/email prompt if a submission fails.
+
+## Privacy & cookie compliance
+
+- A cookie consent banner appears on first visit, letting visitors accept, decline, or customise optional third-party resources (Google Fonts, AOS animations, Google Maps, external blog feed). Consent is stored in `localStorage` under `kanyonyo_cookie_consent`.
+- Optional third-party resources are only loaded after consent is granted. The Google Maps iframe on the contact page is consent-gated via `data-consent="external"`.
+- `privacy.html` covers information collected, usage, third-party processors (Web3Forms, Google Fonts, Google Maps, Apsis), cookies, data retention, and data subject rights under Kenya's Data Protection Act, 2019.
 
 ## Remaining notes
 
