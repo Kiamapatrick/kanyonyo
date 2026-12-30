@@ -55,6 +55,28 @@
     });
   }
 
+  // --- Initialise AOS scroll reveals after functional consent is granted ---
+  function initAOS() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (
+      window.AOS &&
+      !reduceMotion &&
+      window.matchMedia('(min-width: 768px)').matches
+    ) {
+      document.documentElement.classList.add('has-aos');
+      window.AOS.init({
+        duration: 600,
+        easing: 'ease-out-cubic',
+        offset: 100,
+        once: true,
+        mirror: false,
+        anchorPlacement: 'top-bottom'
+      });
+    } else {
+      disableAOS();
+    }
+  }
+
   // --- Apply consent: load resources for granted categories ---
   function applyConsent(c) {
     if (c.functional) {
@@ -73,6 +95,9 @@
         iframe.removeAttribute('data-consent');
       }
     });
+    if (c.functional) {
+      initAOS();
+    }
   }
 
   // If consent already given, apply it and skip banner/toggle.

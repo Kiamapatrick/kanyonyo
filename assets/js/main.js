@@ -294,18 +294,9 @@
     counters.forEach((el) => counterObserver.observe(el));
   }
 
-  // --- Restrained AOS scroll reveals (progressive enhancement) ---
-  if (window.AOS && !reduceMotion && window.matchMedia('(min-width: 768px)').matches) {
-    html.classList.add('has-aos');
-    window.AOS.init({
-      duration: 600,
-      easing: 'ease-out-cubic',
-      offset: 100,
-      once: true,
-      mirror: false,
-      anchorPlacement: 'top-bottom'
-    });
-  } else {
+  // --- AOS scroll reveals are initialised by cookie-consent.js after consent ---
+  // If AOS was never initialised (declined/no consent), strip data-aos attributes.
+  if (!window.AOS || reduceMotion || !window.matchMedia('(min-width: 768px)').matches) {
     document.querySelectorAll('[data-aos]').forEach((element) => {
       element.removeAttribute('data-aos');
       element.removeAttribute('data-aos-delay');
