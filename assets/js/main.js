@@ -295,14 +295,8 @@
   }
 
   // --- AOS scroll reveals are initialised by cookie-consent.js after consent ---
-  // If AOS was never initialised (declined/no consent), strip data-aos attributes.
-  if (!window.AOS || reduceMotion || !window.matchMedia('(min-width: 768px)').matches) {
-    document.querySelectorAll('[data-aos]').forEach((element) => {
-      element.removeAttribute('data-aos');
-      element.removeAttribute('data-aos-delay');
-      element.removeAttribute('data-aos-duration');
-    });
-  }
+  // main.js does not touch data-aos attributes; cookie-consent.js handles
+  // stripping them only when the user explicitly declines optional cookies.
 })();
 
 /* Start the "why" illustration when it scrolls into view. Without JS or with reduced motion the still version stays. */

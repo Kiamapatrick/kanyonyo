@@ -10,12 +10,12 @@
   };
 
   // Optional third-party resources loaded only when consent is granted.
-  // AOS JavaScript remains in each page's HTML (loaded before main.js);
-  // only its CSS and Google Fonts are loaded here, gated by consent.
+  // Scripts that need a load callback (AOS JS) are handled specially.
   const RESOURCES = {
     functional: [
       { tag: 'link', rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap' },
-      { tag: 'link', rel: 'stylesheet', href: 'https://unpkg.com/aos@2.3.4/dist/aos.css' }
+      { tag: 'link', rel: 'stylesheet', href: 'https://unpkg.com/aos@2.3.4/dist/aos.css' },
+      { tag: 'script', src: 'https://unpkg.com/aos@2.3.4/dist/aos.js' }
     ],
     external: [
       { tag: 'script', src: 'https://www.apsis.co.ke/js/blog-feed.js', defer: true },
@@ -36,12 +36,16 @@
   }
 
   // --- Load a resource element into <head> ---
-  function loadResource(res) {
+  function loadResource(res, onLoad) {
     const el = document.createElement(res.tag);
     Object.keys(res).forEach((k) => {
       if (k === 'tag') return;
       el.setAttribute(k, res[k]);
     });
+    if (onLoad && res.tag === 'script') {
+      el.onload = onLoad;
+      el.onerror = onLoad;
+    }
     document.head.appendChild(el);
     return el;
   }
@@ -79,8 +83,16 @@
 
   // --- Apply consent: load resources for granted categories ---
   function applyConsent(c) {
+    const deferredScripts = [];
+
     if (c.functional) {
-      RESOURCES.functional.forEach(loadResource);
+      RESOURCES.functional.forEach((res) => {
+        if (res.tag === 'script') {
+          deferredScripts.push(res);
+        } else {
+          loadResource(res);
+        }
+      });
     } else {
       disableAOS();
     }
@@ -95,7 +107,19 @@
         iframe.removeAttribute('data-consent');
       }
     });
-    if (c.functional) {
+
+    // Load deferred scripts (e.g. AOS JS) then initialise
+    if (deferredScripts.length > 0) {
+      let loaded = 0;
+      deferredScripts.forEach((res) => {
+        loadResource(res, () => {
+          loaded += 1;
+          if (loaded === deferredScripts.length) {
+            initAOS();
+          }
+        });
+      });
+    } else if (c.functional) {
       initAOS();
     }
   }
